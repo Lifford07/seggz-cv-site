@@ -122,11 +122,6 @@ window.CONTENT = {
     { group: "Identity", items: [
       { img: "crest",   ratio: 1, t: "House of Junaid crest", d: "Laurel, fingerprint medallion and SJ monogram. Motto Ó CHRÉ. Vector redraw in progress." },
       { img: "abhaile", ratio: 1, t: "Abhaile / Ilé", d: "Irish and Yoruba for home. 30×30 in print." }
-    ]},
-    { group: "Ochré Home · concepts", items: [
-      { img: "home-room",     ratio: 1.5,   t: "The O room", d: "Whorl-O speakers in a porcelain room scene." },
-      { img: "home-floating", ratio: 1.875, t: "Floating objects", d: "Whorl-O tray, crest halo, ochre stone and glass." },
-      { img: "home-tray",     ratio: 1.818, t: "TV tray series", d: "Porcelain classic, gamer lounger and caddy set. Builds planned from 2027." }
     ]}
   ],
 
