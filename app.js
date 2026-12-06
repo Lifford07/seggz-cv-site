@@ -24,6 +24,8 @@
     if (!C.site.linkedinConfirmed) C.site.linkedin = "";
   }
   document.querySelectorAll("[data-k]").forEach(function (el) { el.innerHTML = tx(get(el.getAttribute("data-k")) || ""); });
+  var heroLines = C.hero.line;
+  $("hero-line").innerHTML = (Array.isArray(heroLines) ? heroLines : [heroLines]).filter(Boolean).map(function (line) { return "<li>" + tx(line) + "</li>"; }).join("");
   $("roles").innerHTML = C.hero.roles.map(function (r) { return "<span>" + tx(r) + "</span>"; }).join('<i aria-hidden="true">·</i>');
 
   var mail = function (subject) { return "mailto:" + C.site.email + "?subject=" + encodeURIComponent(subject + " — via your site"); };
