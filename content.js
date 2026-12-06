@@ -22,8 +22,12 @@ window.CONTENT = {
   hero: {
     kicker: "Segun “Seggz” Junaid · SJ",
     name: "Segun Junaid",
-    roles: ["Application Engineer. Creator. Designer. CEO of Ochre."],
-    line: "7+ years as an Application & Software Support Engineer across enterprise SaaS, APIs, and IT systems. Specialist in technical troubleshooting, data analysis, and identifying real-world security & compliance gaps. Also 9 years of blockchain experience. Proficient in Solidity (HackQuest cert) and Rust, and have shipped two blockchain applications, with one currently live.",
+    roles: ["Application Engineer. Creator. Designer. CEO of Ochré."],
+    line: [
+      "7+ years as an Application & Software Support Engineer across enterprise SaaS, APIs and IT systems.",
+      "Specialist in technical troubleshooting, data analysis, and identifying real-world security and compliance gaps.",
+      "9 years of blockchain experience. Proficient in Solidity (HackQuest certified) and Rust, and have shipped two blockchain applications, one currently live."
+    ],
     portrait: "portrait",
     portraitAlt: "Portrait of Segun Junaid",
     stats: [
