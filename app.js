@@ -2,7 +2,6 @@
 (function () {
   var C = window.CONTENT, FOP = !!(C.flags && C.flags.showFingerprintOfPeace), ok = function (x) { return FOP || !x.fop; }, $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  // Text with [TO CONFIRM ...] slots highlighted
   var tx = function (s) { return esc(s).replace(/\[TO CONFIRM[^\]]*\]/g, function (m) { return '<mark class="tc">' + m + "</mark>"; }); };
   var get = function (path) { return path.split(".").reduce(function (o, k) { return o && o[k]; }, C); };
   var pic = function (stem, ratio, alt, sizes, eager) {
@@ -11,8 +10,6 @@
       '" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="this.onerror=null;this.srcset=\'\'">';
   };
 
-  /* hideUnconfirmed: apply each entry's "uc" safe wording, drop "ucDrop" entries,
-     drop list lines that still carry a [TO CONFIRM] tag, and strip any tag left in a field. */
   var HIDE = !!(C.flags && C.flags.hideUnconfirmed), TC = /\s*\[TO CONFIRM[^\]]*\]/g, HAS = /\[TO CONFIRM/;
   if (HIDE) {
     var clean = function (v) {
@@ -28,9 +25,25 @@
   $("hero-line").innerHTML = (Array.isArray(heroLines) ? heroLines : [heroLines]).filter(Boolean).map(function (line) { return "<li>" + tx(line) + "</li>"; }).join("");
   $("roles").innerHTML = C.hero.roles.map(function (r) { return "<span>" + tx(r) + "</span>"; }).join('<i aria-hidden="true">·</i>');
 
+  var renderButtons = function (buttons) {
+    return buttons.map(function (b, i) {
+      var ext = b.external ? ' rel="noopener" target="_blank"' : "";
+      return '<a class="btn' + (i ? " ghost" : "") + '" href="' + esc(b.href) + '"' + ext + ">" + esc(b.label) + "</a>";
+    }).join("");
+  };
+
   var mail = function (subject) { return "mailto:" + C.site.email + "?subject=" + encodeURIComponent(subject + " — via your site"); };
   var ctas = function (full) {
-    var h = C.contact.ctas.map(function (c, i) { return '<a class="btn' + (i ? " ghost" : "") + '" href="' + mail(c) + '">' + esc(c) + "</a>"; }).join("");
+    if (!full && Array.isArray(C.hero.buttons) && C.hero.buttons.length) {
+      return renderButtons(C.hero.buttons);
+    }
+    var h = C.contact.ctas.map(function (c, i) {
+      if (typeof c === "object" && c.href) {
+        var ext = c.external ? ' rel="noopener" target="_blank"' : "";
+        return '<a class="btn' + (i ? " ghost" : "") + '" href="' + esc(c.href) + '"' + ext + ">" + esc(c.label) + "</a>";
+      }
+      return '<a class="btn' + (i ? " ghost" : "") + '" href="' + mail(c) + '">' + esc(c) + "</a>";
+    }).join("");
     if (C.site.linkedin) h += '<a class="btn ghost" href="' + esc(C.site.linkedin) + '" rel="me noopener" target="_blank">LinkedIn</a>';
     if (C.site.cvPdf) h += '<a class="btn ghost" href="' + esc(C.site.cvPdf) + '" download>CV (PDF)</a>';
     if (full && C.site.instagram) h += '<a class="btn ghost" href="' + esc(C.site.instagram) + '" rel="me noopener" target="_blank">Instagram</a>';
@@ -38,7 +51,6 @@
   };
   $("ctas").innerHTML = ctas(false); $("ctas2").innerHTML = ctas(true);
 
-  // Portrait or placeholder
   $("portrait").innerHTML = C.hero.portrait
     ? pic(C.hero.portrait, 0.667, C.hero.portraitAlt, "(min-width:900px) 380px, 70vw", true)
     : '<div class="ph" role="img" aria-label="Portrait coming soon"><img src="assets/img/fingerprint-gold-600.webp" alt="" width="300" height="360" decoding="async"><span>SJ</span><small>Portrait to come</small></div>';
@@ -60,8 +72,17 @@
 
   $("work-body").innerHTML = C.work.map(function (g) {
     return '<h3 class="grp">' + tx(g.group) + '</h3><div class="grid">' + g.items.filter(ok).map(function (w) {
-      return '<figure class="card' + (w.ratio > 1.3 ? " wide" : "") + '"><div class="frame" style="aspect-ratio:' + w.ratio + '">' + pic(w.img, w.ratio, w.t) +
-        "</div><figcaption><strong>" + tx(w.t) + "</strong><span>" + tx(w.d) + "</span></figcaption></figure>";
+      if (w.img) {
+        return '<figure class="card' + (w.ratio > 1.3 ? " wide" : "") + '"><div class="frame" style="aspect-ratio:' + w.ratio + '">' + pic(w.img, w.ratio, w.t) +
+          "</div><figcaption><strong>" + tx(w.t) + "</strong><span>" + tx(w.d) + "</span></figcaption></figure>";
+      }
+      var body = "";
+      if (w.problem) body += "<p><strong>The Problem:</strong> " + tx(w.problem) + "</p>";
+      if (w.built) body += "<p><strong>What I Built:</strong> " + tx(w.built) + "</p>";
+      if (w.d) body += "<p>" + tx(w.d) + "</p>";
+      if (w.stack) body += '<p class="stack"><strong>Stack:</strong> ' + tx(w.stack) + "</p>";
+      if (w.link) body += '<p><a class="btn ghost" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.cta || "View Project →") + "</a></p>";
+      return '<article class="card case-card" style="padding:1.5rem;border:1px solid rgba(255,255,255,0.14);border-radius:10px;display:flex;flex-direction:column;gap:0.75rem"><h4 style="margin:0;font-size:1.25rem">' + tx(w.t) + "</h4>" + body + "</article>";
     }).join("") + "</div>";
   }).join("");
 

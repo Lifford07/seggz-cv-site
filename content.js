@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SEGGZ JUNAID — SITE CONTENT (the only file you need to edit)
+   SEGUN JUNAID — SITE CONTENT (the only file you need to edit)
    ========================================================================== */
 window.CONTENT = {
 
@@ -20,42 +20,43 @@ window.CONTENT = {
   },
 
   hero: {
-    kicker: "Segun “Seggz” Junaid · SJ",
+    kicker: "Segun Junaid · SJ",
     name: "Segun Junaid",
-    roles: ["Application Engineer. Creator. Designer. CEO of Ochré."],
+    roles: ["Solutions & AI Integration Engineer", "Systems Security", "Founder of Lifford Systems"],
     line: [
-      "7+ years as an Application & Software Support Engineer across enterprise SaaS, APIs and IT systems.",
-      "Specialist in technical troubleshooting, data analysis, and identifying real-world security and compliance gaps.",
-      "9 years of blockchain experience. Proficient in Solidity (HackQuest certified) and Rust, and have shipped two blockchain applications, one currently live."
+      "Computer Engineering graduate with 7+ years across SaaS, blockchain APIs, SCADA, and NHS endpoint security.",
+      "I build and harden production AI agent workflows—combining Node.js, Redis, payment rails, and FCA-ready compliance guardrails."
+    ],
+    buttons: [
+      { label: "Hire Me", href: "#contact", external: false },
+      { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true },
+      { label: "Book an AI Audit", href: "mailto:segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false }
     ],
     portrait: "portrait",
     portraitAlt: "Portrait of Segun Junaid",
     stats: [
-      { n: "7+ yrs", l: "application & software support" },
-      { n: "9 yrs",  l: "blockchain experience (Solidity & Rust)" },
-      { n: "2",      l: "blockchain apps shipped (1 live)" },
-      { n: "4",      l: "lines at Ochré: Art, Home, Garms, Jewellery" }
+      { n: "7+ yrs", l: "Systems, API & Tier 2 Support" },
+      { n: "Node.js & Redis", l: "Atomic AI Guardrails" },
+      { n: "BEng + Crypto", l: "Computer Engineering & Cryptography" },
+      { n: "UK Remote", l: "Available for Roles & Audits" }
     ]
   },
 
   about: [
-    "I’m Seggz. I fix systems, build software, and make things people keep.",
-    "I have 7+ years of experience as an Application & Software Support Engineer across enterprise SaaS, APIs, and IT systems, from 2nd line support on a multi-site retail estate to NHS endpoint security, transport-software application support, SCADA escalations, and Tier 2 support for SaaS and blockchain platforms. My work centres on technical troubleshooting, data analysis, and identifying security and compliance gaps. Python and SQL are my everyday tools, and clear documentation is my habit.",
-    "I also bring 9 years of blockchain experience, including Solidity (HackQuest certified) and Rust, with two blockchain apps shipped and one currently live.",
-    "Alongside my engineering work, I’ve run an art practice since 2019, worked with AI tools since around 2021, and in 2022 founded an agency that digitised and automated workflows for manufacturing companies. Today that creative work lives in Ochré (Ochre Store Ltd), where I serve as CEO: made-to-order art, home objects, garments, and jewellery. My signature is the fingerprint, built from the words that matter to a person, so each piece is one of one. I designed and built the Ochré storefront myself.",
-    "I’ve also done the physical work: warehouse operations for major UK logistics names, and two years in a suit shop while at university. Six to seven years of speech and drama mean I’m at home in front of a room, whether that’s a stakeholder update or a community workshop."
+    "I'm Segun. I debug complex systems and build guardrails for AI agents.",
+    "My background spans 7+ years bridging customers and engineering—from NHS endpoint security and Azure Security Centre to Tier 2 escalations for SCADA, SaaS, and blockchain APIs (Postman, webhooks, SQL, Python).",
+    "Today I focus on the intersection of AI agents, payments, and compliance. I built Lifford Systems—an open-source Node.js and Redis Lua governance layer that stops AI agents from double-spending, replaying approvals, or leaking secrets—and engineered the full-stack commerce infrastructure for Ochré.",
+    "With years of stakeholder reporting and public speaking behind me, I’m equally comfortable debugging a failing webhook in production or walking a CTO through an FCA traceability report."
   ],
 
   interests: "",
 
   experience: [
-    { when: "2019 – now", role: "CEO, Founder & Artist", org: "Ochré · Ochre Store Ltd", tag: "design",
-      pts: ["Made-to-order house with four lines: Art, Home, Garms and Jewellery.",
-            "Fingerprint and portrait commissions in real glass, acrylic glass, canvas and museum-grade prints; handmade rugs.",
-            "Designed and built the online storefront; training in verre églomisé (reverse glass gilding)."] },
-    { when: "2017 – 2026", role: "Warehouse operations", org: "Amazon · DHL · DPD · UPS · Geodis · DX", tag: "logistics",
-      pts: ["Picking, packing, stowing, loading and unloading to daily targets, from my first agency stint at Amazon in summer 2017 to Geodis in late 2026.",
-            "Seeing goods move from shelf to van taught me how logistics and the back end of a business really run. It’s where my hands-on work and my technical work meet."] },
+    { when: "2026 – Present", role: "Founder & Builder", org: "Lifford Systems", tag: "tech",
+      pts: ["Built an open-source AI agent governance and FCA traceability middleware (lifford-audit) in Node.js and Redis Lua.",
+            "Prevents concurrent spend race conditions, enforces single-use approval mandates, redacts PII/API keys, and writes SHA-256 tamper-evident audit logs with real-time Slack alerting."] },
+    { when: "2019 – Present", role: "Founder & Full-Stack Builder", org: "Ochré (Ochre Store Ltd)", tag: "design",
+      pts: ["Engineered the end-to-end e-commerce storefront, API integrations, and payment workflows—connecting Stripe fiat checkout, Shopify catalog feeds, and multi-protocol agent discovery (ACP/UCP/Base)."] },
     { when: "2026", role: "Tier 2 Technical Support", org: "Hapana · contract, remote", tag: "tech",
       pts: ["Remote Tier 2 support for a fitness SaaS platform.",
             "Used SQL to extract data and presented findings to managers."] },
@@ -81,11 +82,7 @@ window.CONTENT = {
     { when: "Sep 2017 – Oct 2020", role: "2nd Line Support", org: "SSP Group IT", tag: "tech",
       pts: ["Troubleshot with support teams, developers and customers; documented fixes in the knowledge base.",
             "Configured and supported kiosks, self-checkouts and EPOS.",
-            "Laptop builds, asset management, on-prem server maintenance, application upgrades and mail/domain migrations."] },
-    { when: "2 years, during university", role: "Sales", org: "Best Menswear · Athlone", tag: "retail",
-      pts: ["Suit shop. Top salesperson for a year; fitting and tailoring customers came naturally."] },
-    { when: "May 2016 – Sep 2016", role: "Data Entry Administrator", org: "Arvato", tag: "tech",
-      pts: ["Data entry and administration."] }
+            "Laptop builds, asset management, on-prem server maintenance, application upgrades and mail/domain migrations."] }
   ],
 
   education: [
@@ -98,34 +95,40 @@ window.CONTENT = {
     "An Introduction to Glass Gilding · David Adrian Smith MBE, 2026 (in progress)"
   ],
 
-  skillsIntro: "Picked up across every role I’ve had, from enterprise SaaS, APIs, and blockchain engineering to service desks, data analysis, and my own studio.",
+  skillsIntro: "Picked up across every role I’ve had, from enterprise SaaS, APIs, and blockchain engineering to service desks, data analysis, and AI governance.",
   highlights: [
-    { t: "PPE data analysis", d: "Hired on government work to analyse PPE data and track where it was going. I cleaned and correlated the data, then turned it into pie charts and visual reports for my manager." },
+    { t: "AI Agent Guardrails & Concurrency", d: "Built atomic Redis Lua rate limits, single-use mandate verification, PII/secret redaction, and SHA-256 hash-chained audit logs for autonomous payment workflows." },
     { t: "Front to back", d: "From networks, security/compliance audits, and databases through APIs and smart contracts to the front and back end of applications, plus the systems, protocols and SLAs that keep them running." }
   ],
   skills: [
-    { h: "Data, code & blockchain", items: ["Data analysis & visual reporting", "Python", "SQL / MySQL", "Solidity", "Rust", "Blockchain Development", "Power BI", "Excel", "JavaScript", "CSS", "HTML / JSON", "APIs & Postman", "PowerShell", "Java", "MATLAB"] },
-    { h: "Systems & networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
-    { h: "Support & tooling", items: ["Make.com automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS (database review)", "PuTTY / SSH", "Navicat"] },
-    { h: "Platforms & security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Dynamics 365", "Microsoft 365"] },
-    { h: "Hardware", items: ["Servers", "Routers & switches", "Firewalls", "Kiosks, self-checkouts & EPOS", "Laptop builds & assets", "Engineering drawings"] },
-    { h: "Design & making", items: ["Visual design", "Brand identity", "Typography", "Crests & heraldry", "Fingerprint typography", "Portraiture", "AI image direction (since ~2021)", "Glass, acrylic & canvas", "Verre églomisé (training)"] },
-    { h: "People & business", items: ["Customer service", "Sales", "Marketing", "Speech & drama (6–7 yrs)", "Workshop facilitation", "Plain-English updates"] },
-    { h: "Logistics", items: ["Warehouse operations", "Picking, packing & stowing", "Loading & unloading", "Working to daily targets"] }
+    { h: "AI Governance, Code & Blockchain", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "FCA Compliance Guardrails", "JavaScript", "Power BI", "PowerShell"] },
+    { h: "Systems & Networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
+    { h: "Support & Tooling", items: ["Make.com automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
+    { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
   ],
 
   work: [
-    { group: "Ochré Art", items: [
-      { img: "siochain", ratio: 0.711, t: "Síocháin — Gilded Irish", d: "Irish words carried through a fingerprint." },
-      { img: "coventry", ratio: 1.38,  t: "Fingerprint of Peace — Coventry", d: "Group piece made by about 17 people, 14 Nov 2026.", fop: true },
-      { img: "lilac",    ratio: 0.75,  t: "Portrait in Lilac", d: "Portrait commission, delivered." },
-      { img: "braids",   ratio: 0.546, t: "Portrait — Braids", d: "Digital portrait beside its sitter." },
-      { img: "together", ratio: 0.562, t: "Together — Family Portrait", d: "Delivered and unwrapped at home." },
-      { img: "fog",      ratio: 0.833, t: "Fingerprint of God", d: "Signature series: a fingerprint formed from the words that matter. This edition sets the 114 surah names." }
-    ]},
-    { group: "Identity", items: [
-      { img: "crest",   ratio: 1, t: "House of Junaid crest", d: "Laurel, fingerprint medallion and SJ monogram. Motto Ó CHRÉ. Vector redraw in progress." },
-      { img: "abhaile", ratio: 1, t: "Abhaile / Ilé", d: "Irish and Yoruba for home. 30×30 in print." }
+    { group: "Engineering & AI Systems", items: [
+      {
+        t: "1. Lifford Systems (lifford-audit) — AI Agent Governance Middleware",
+        problem: "Autonomous AI agents wired to payment APIs can race spending limits, replay single-use human approvals, or leak credentials into logs.",
+        built: "A lightweight Node.js middleware backed by a single atomic Redis Lua script (EVAL) to serialize concurrent requests, bind mandates to exact tools/amounts, catch provider settlement drift, and write every action to a SHA-256 hash-chained JSONL trail.",
+        stack: "Node.js · Redis (Lua) · SHA-256 · Stripe API · Slack Block Kit",
+        link: "https://github.com/Lifford07/lifford-audit",
+        cta: "View Code & Concurrency Stress Test →"
+      },
+      {
+        t: "2. Ochré — Agentic Commerce Stack",
+        built: "Full-stack storefront, custom personalization pipeline, and multi-protocol agent discovery layer (ACP, UCP, Base) wiring Stripe checkout to a machine-readable Shopify product catalog.",
+        stack: "JavaScript · Stripe · Shopify · Base · ACP/UCP",
+        link: "https://www.ochrestore.co.uk",
+        cta: "Visit Ochré Storefront →"
+      },
+      {
+        t: "3. Ochré IT — Manufacturing Workflow Automation",
+        built: "Digitized paper-based manufacturing operations into automated API pipelines using Make.com, eliminating manual handoffs and reporting errors.",
+        stack: "Make.com · REST APIs · SQL · Process Automation"
+      }
     ]}
   ],
 
@@ -151,14 +154,17 @@ window.CONTENT = {
   gallerySlots: [],
 
   building: [
-    { t: "Ochré storefront", d: "Designed and built myself: personalisation, an image editor and Solana payments in the build.", link: "https://www.ochrestore.co.uk" },
-    { t: "Verre églomisé", d: "Training in reverse glass gilding as a signature technique, with a provenance passport planned for one-off gilded originals." },
-    { t: "Ochré Home", d: "A weekly concept practice now; physical builds in acrylic, brass and glass planned from 2027." },
-    { t: "Workshops", d: "Earth Marks with Coventry Artspace, and The Crest I Never Had in development." }
+    { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and FCA-ready audit trails.", link: "https://github.com/Lifford07/lifford-audit" },
+    { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalog feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" }
   ],
 
   contact: {
-    line: "Hiring for IT or support? Commissioning a piece? Planning a workshop? Write to me.",
-    ctas: ["Commission", "Hire", "Collaborate"]
+    heading: "Hiring or need an AI agent readiness check?",
+    line: "Available for remote UK Solutions Engineer, Developer Support Engineer, and AI/Backend roles—or fixed-fee FCA guardrail audits for startups shipping AI agents.",
+    ctas: [
+      { label: "Hire Me", href: "mailto:segunjunaid1@gmail.com?subject=Hiring%20Inquiry%20—%20segunj.dev", external: false },
+      { label: "Book an AI Audit", href: "mailto:segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false },
+      { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true }
+    ]
   }
 };
