@@ -22,31 +22,33 @@ window.CONTENT = {
   hero: {
     kicker: "Segun Junaid · SJ",
     name: "Segun Junaid",
-    roles: ["Solutions & AI Integration Engineer", "Systems Security", "Founder of Lifford Systems"],
+    roles: ["Solutions & AI Integration Engineer", "Systems Security", "Founder of Lifford Systems & Ochré"],
     line: [
-      "Computer Engineering graduate with 7+ years across SaaS, blockchain APIs, SCADA, and NHS endpoint security.",
-      "I build and harden production AI agent workflows—combining Node.js, Redis, payment rails, and FCA-ready compliance guardrails."
+      "Computer Engineering graduate with 7+ years across SaaS, blockchain APIs, SCADA, and NHS IT engineering—and 6+ years building products from zero to one.",
+      "I architect and harden production AI agent workflows (Lifford Systems) and run Ochré, an independent design and commerce studio with 160+ bespoke commissions delivered across Europe, the US, and Canada."
     ],
     buttons: [
       { label: "Hire Me", href: "#contact", external: false },
       { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true },
-      { label: "Book an AI Audit", href: "mailto:segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false }
+      { label: "Explore Ochré", href: "https://www.ochrestore.co.uk", external: true }
     ],
     portrait: "portrait",
     portraitAlt: "Portrait of Segun Junaid",
     stats: [
       { n: "7+ yrs", l: "Systems, API & Tier 2 Support" },
+      { n: "160+ Pieces", l: "Shipped Across UK, Europe, US & Canada" },
       { n: "Node.js & Redis", l: "Atomic AI Guardrails" },
-      { n: "BEng + Crypto", l: "Computer Engineering & Cryptography" },
-      { n: "UK Remote", l: "Available for Roles & Audits" }
+      { n: "BEng + Crypto", l: "Computer Engineering & Cryptography" }
     ]
   },
 
   about: [
-    "I'm Segun. I debug complex systems and build guardrails for AI agents.",
-    "My background spans 7+ years bridging customers and engineering—from NHS endpoint security and Azure Security Centre to Tier 2 escalations for SCADA, SaaS, and blockchain APIs (Postman, webhooks, SQL, Python).",
-    "Today I focus on the intersection of AI agents, payments, and compliance. I built Lifford Systems—an open-source Node.js and Redis Lua governance layer that stops AI agents from double-spending, replaying approvals, or leaking secrets—and engineered the full-stack commerce infrastructure for Ochré.",
-    "With years of stakeholder reporting and public speaking behind me, I’m equally comfortable debugging a failing webhook in production or walking a CTO through an FCA traceability report."
+    "I'm Segun. I architect systems from zero to one—in code and in the real world.",
+    "My engineering background spans 7+ years bridging customers and production systems: NHS IT engineering (Azure Security Centre, endpoint management, and IIS service recovery), Tier 2 escalations for SCADA and SaaS platforms, and blockchain API/webhook troubleshooting (Postman, SQL, Python).",
+    "Today I channel that into two parallel builds:",
+    "Lifford Systems: An open-source Node.js and Redis Lua governance layer that stops AI payment agents from racing spending limits, replaying approvals, or leaking secrets.",
+    "Ochré (6+ years): My creative studio and commerce platform, where I take concepts from nothing—scoping requirements, designing digitally, iterating through production bottlenecks, and shipping physical objects. Over the past six years, I’ve delivered 160+ bespoke commissions to clients across the UK, Europe, the US, and Canada.",
+    "Whether I’m running root-cause analysis on a broken webhook, implementing change across a fulfilment workflow, or guiding a client from a rough idea to a finished piece, I work the same way: full-lifecycle ownership, clear documentation, and zero hand-waving."
   ],
 
   interests: "",
@@ -55,8 +57,10 @@ window.CONTENT = {
     { when: "2026 – Present", role: "Founder & Builder", org: "Lifford Systems", tag: "tech",
       pts: ["Built an open-source AI agent governance and FCA traceability middleware (lifford-audit) in Node.js and Redis Lua.",
             "Prevents concurrent spend race conditions, enforces single-use approval mandates, redacts PII/API keys, and writes SHA-256 tamper-evident audit logs with real-time Slack alerting."] },
-    { when: "2019 – Present", role: "Founder & Full-Stack Builder", org: "Ochré (Ochre Store Ltd)", tag: "design",
-      pts: ["Engineered the end-to-end e-commerce storefront, API integrations, and payment workflows—connecting Stripe fiat checkout, Shopify catalog feeds, and multi-protocol agent discovery (ACP/UCP/Base)."] },
+    { when: "2019 – Present", role: "Founder, Systems Builder & Creative Director", org: "Ochré (Ochre Store Ltd)", tag: "design",
+      pts: ["End-to-End 0→1 Delivery: Scoped, designed, and delivered 160+ bespoke digital-to-physical commissions across the UK, Ireland, Germany, Canada, and the US—managing every stage from client discovery and digital prototyping to fabrication and international fulfilment.",
+            "Systems & Change Implementation: Applied engineering discipline (root-cause analysis, process iteration, and QA) to eliminate production defects, streamline supplier handoffs, and standardize custom order workflows.",
+            "Full-Stack Commerce Architecture: Engineered the Ochré storefront and payment rails—integrating Stripe fiat checkout, Shopify catalog feeds, custom personalization tools, and multi-protocol AI agent discovery (ACP/UCP/Base)."] },
     { when: "2026", role: "Tier 2 Technical Support", org: "Hapana · contract, remote", tag: "tech",
       pts: ["Remote Tier 2 support for a fitness SaaS platform.",
             "Used SQL to extract data and presented findings to managers."] },
@@ -72,7 +76,7 @@ window.CONTENT = {
             "AWS, Confluence, Jira, Firebase/Firestore and Zabbix for data, docs, bugs and service status."] },
     { when: "Nov 2022 – Apr 2023", role: "IT Engineer", org: "NHS · Coventry", tag: "tech",
       pts: ["Managed and secured network assets: laptops, iPads and mobile devices.",
-            "Monitored Azure Security Centre; SCCM / Microsoft Endpoint, PowerShell, Apple DEP and MDM.",
+            "Monitored Azure Security Centre and endpoint tooling (SCCM / Microsoft Endpoint, PowerShell, Apple DEP and MDM); restarted and recovered crashed IIS services to maintain uptime.",
             "Diagnosed hardware and software faults; supported Office, Windows, macOS and VPNs."] },
     { when: "2022", role: "Founder", org: "Ochré IT · automation agency", tag: "design",
       pts: ["Digitised manufacturing companies’ paper-and-pen processes.", "Automated their workflows with Make.com."] },
@@ -104,7 +108,7 @@ window.CONTENT = {
     { h: "AI Governance, Code & Blockchain", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "FCA Compliance Guardrails", "JavaScript", "Power BI", "PowerShell"] },
     { h: "Systems & Networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
     { h: "Support & Tooling", items: ["Make.com automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
-    { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
+    { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "IIS Service Recovery", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
   ],
 
   work: [
@@ -118,11 +122,11 @@ window.CONTENT = {
         cta: "View Code & Concurrency Stress Test →"
       },
       {
-        t: "2. Ochré — Agentic Commerce Stack",
-        built: "Full-stack storefront, custom personalization pipeline, and multi-protocol agent discovery layer (ACP, UCP, Base) wiring Stripe checkout to a machine-readable Shopify product catalog.",
-        stack: "JavaScript · Stripe · Shopify · Base · ACP/UCP",
+        t: "2. Ochré — Creative Studio & Agentic Commerce Platform",
+        scope: "Built an independent design house and full-stack commerce engine from scratch—bridging digital design, physical fabrication, and modern payment infrastructure.",
+        craft: "Delivered 160+ custom commissions internationally (Europe & North America), running end-to-end scoping, root-cause troubleshooting, and iterative change across both the physical supply chain and the custom web storefront (Stripe, Shopify, ACP/UCP/Base).",
         link: "https://www.ochrestore.co.uk",
-        cta: "Visit Ochré Storefront →"
+        cta: "Visit Ochré Creative & Storefront →"
       },
       {
         t: "3. Ochré IT — Manufacturing Workflow Automation",

@@ -78,7 +78,9 @@
       }
       var body = "";
       if (w.problem) body += "<p><strong>The Problem:</strong> " + tx(w.problem) + "</p>";
+      if (w.scope) body += "<p><strong>The Scope:</strong> " + tx(w.scope) + "</p>";
       if (w.built) body += "<p><strong>What I Built:</strong> " + tx(w.built) + "</p>";
+      if (w.craft) body += "<p><strong>Engineering &amp; Craft:</strong> " + tx(w.craft) + "</p>";
       if (w.d) body += "<p>" + tx(w.d) + "</p>";
       if (w.stack) body += '<p class="stack"><strong>Stack:</strong> ' + tx(w.stack) + "</p>";
       if (w.link) body += '<p><a class="btn ghost" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.cta || "View Project →") + "</a></p>";
