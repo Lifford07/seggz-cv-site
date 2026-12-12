@@ -101,6 +101,9 @@
     return "<li><h3>" + tx(b.t) + "</h3><p>" + tx(b.d) + "</p>" + (b.link ? '<a href="' + esc(b.link) + '" target="_blank" rel="noopener">Visit →</a>' : "") + "</li>";
   }).join("");
 
-  $("loc").innerHTML = tx(C.site.location) + ' · <a href="mailto:' + C.site.email + '">' + esc(C.site.email) + "</a>";
+  var locParts = [tx(C.site.location), '<a href="mailto:' + C.site.email + '">' + esc(C.site.email) + "</a>"];
+  if (C.site.liffordEmail) locParts.push('<a href="mailto:' + C.site.liffordEmail + '">' + esc(C.site.liffordEmail) + "</a>");
+  if (C.site.liffordUrl) locParts.push('<a href="' + esc(C.site.liffordUrl) + '" target="_blank" rel="noopener">liffordsystems.com</a>');
+  $("loc").innerHTML = locParts.join(" · ");
   $("yr").textContent = new Date().getFullYear();
 })();

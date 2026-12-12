@@ -11,6 +11,8 @@ window.CONTENT = {
   site: {
     url: "https://segunj.dev",
     email: "segunjunaid1@gmail.com",
+    liffordEmail: "segun@liffordsystems.com",
+    liffordUrl: "https://liffordsystems.com",
     linkedin: "https://www.linkedin.com/in/segunjunaid",
     linkedinConfirmed: false,
     instagram: "https://www.instagram.com/ochre_canvas/",
@@ -79,7 +81,7 @@ window.CONTENT = {
             "Monitored Azure Security Centre and endpoint tooling (SCCM / Microsoft Endpoint, PowerShell, Apple DEP and MDM); restarted and recovered crashed IIS services to keep systems up.",
             "Diagnosed hardware and software faults; supported Office, Windows, macOS and VPNs."] },
     { when: "2022", role: "Founder", org: "Ochré IT · automation agency", tag: "design",
-      pts: ["Digitised manufacturing companies’ paper-and-pen processes.", "Automated their workflows with Make.com."] },
+      pts: ["Digitised manufacturing companies’ paper-and-pen processes.", "Automated their workflows with Make.com and n8n."] },
     { when: "Jun 2021 – Feb 2022", role: "QA Analyst", org: "Sitel", tag: "tech",
       pts: ["Compiled and analysed statistical data for management; SQL, data cleansing in Excel and Python.",
             "Daily, weekly and monthly reporting in Power BI."] },
@@ -107,7 +109,7 @@ window.CONTENT = {
   skills: [
     { h: "AI Governance, Code & Blockchain", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "FCA Compliance Guardrails", "JavaScript", "Power BI", "PowerShell"] },
     { h: "Systems & Networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
-    { h: "Support & Tooling", items: ["Make.com automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
+    { h: "Support & Tooling", items: ["Make.com & n8n automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
     { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "IIS Service Recovery", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
   ],
 
@@ -130,8 +132,8 @@ window.CONTENT = {
       },
       {
         t: "3. Ochré IT: Manufacturing Workflow Automation",
-        built: "Moved paper-based manufacturing operations into automated API pipelines with Make.com, cutting out manual handoffs and reporting errors.",
-        stack: "Make.com · REST APIs · SQL · Process Automation"
+        built: "Moved paper-based manufacturing operations into automated API pipelines with Make.com and n8n, cutting out manual handoffs and reporting errors.",
+        stack: "Make.com · n8n · REST APIs · SQL · Process Automation"
       }
     ]}
   ],
@@ -158,7 +160,7 @@ window.CONTENT = {
   gallerySlots: [],
 
   building: [
-    { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and FCA-ready audit trails.", link: "https://github.com/Lifford07/lifford-audit" },
+    { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and FCA-ready audit trails.", link: "https://liffordsystems.com" },
     { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" }
   ],
 
@@ -167,8 +169,8 @@ window.CONTENT = {
     line: "Available for remote UK Solutions Engineer, Developer Support Engineer, and AI/Backend roles, or fixed-fee FCA guardrail audits for startups shipping AI agents.",
     ctas: [
       { label: "Hire Me", href: "mailto:segunjunaid1@gmail.com?subject=Hiring%20Inquiry%20-%20segunj.dev", external: false },
-      { label: "Book an AI Audit", href: "mailto:segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false },
-      { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true }
+      { label: "Book an AI Audit", href: "mailto:segun@liffordsystems.com,segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false },
+      { label: "Visit Lifford Systems", href: "https://liffordsystems.com", external: true }
     ]
   }
 };
