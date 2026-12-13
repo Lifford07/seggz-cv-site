@@ -27,7 +27,7 @@ window.CONTENT = {
     roles: ["Solutions & AI Integration Engineer", "Systems Security", "Founder of Lifford Systems & Ochré"],
     line: [
       "Computer Engineering graduate with 7+ years across SaaS, blockchain APIs, SCADA, and NHS IT engineering, plus 6+ years building products from scratch.",
-      "I build and harden AI agent workflows at Lifford Systems and run Ochré, an independent design and commerce studio with 160+ custom commissions shipped across Europe, the US, and Canada."
+      "I build and harden AI agent workflows at Lifford Systems and run Ochré, an independent design and commerce studio with 167+ custom commissions shipped across Europe, the US, and Canada."
     ],
     buttons: [
       { label: "Hire Me", href: "#contact", external: false },
@@ -38,7 +38,7 @@ window.CONTENT = {
     portraitAlt: "Portrait of Segun Junaid",
     stats: [
       { n: "7+ yrs", l: "Systems, API & Tier 2 Support" },
-      { n: "160+ Pieces", l: "Shipped Across UK, Europe, US & Canada" },
+      { n: "167+ Pieces", l: "Shipped Across UK, Europe, US & Canada" },
       { n: "Node.js & Redis", l: "Atomic AI Guardrails" },
       { n: "BEng + Crypto", l: "Computer Engineering & Cryptography" }
     ]
@@ -49,7 +49,7 @@ window.CONTENT = {
     "I have 7+ years of experience working between customers and live production systems. That includes NHS IT engineering (Azure Security Centre, endpoint tooling, and IIS service recovery), Tier 2 escalations for SCADA and SaaS platforms, and blockchain API/webhook troubleshooting with Postman, SQL, and Python.",
     "Right now I'm focused on two builds:",
     "Lifford Systems: An open-source Node.js and Redis Lua governance layer that stops AI payment agents from racing spending limits, replaying approvals, or leaking secrets.",
-    "Ochré (6+ years): My own creative studio and online store. I take a rough brief, design it digitally, work through production snags, and ship the finished piece. Over six years, I have delivered 160+ custom commissions to clients across the UK, Europe, the US, and Canada.",
+    "Ochré (6+ years): My own creative studio and online store. I take a rough brief, design it digitally, work through production snags, and ship the finished piece. Over six years, I have delivered 167+ custom commissions to clients across the UK, Europe, the US, and Canada.",
     "Whether I'm tracking down a broken webhook, fixing a bottleneck in a fulfilment workflow, or walking a client from an idea to a finished piece, I work the same way: own the whole process, document it clearly, and get it shipped."
   ],
 
@@ -60,7 +60,7 @@ window.CONTENT = {
       pts: ["Built an open-source AI agent governance and FCA traceability middleware (lifford-audit) in Node.js and Redis Lua.",
             "Stops concurrent spend race conditions, enforces single-use approval mandates, redacts PII and API keys, and writes SHA-256 tamper-evident audit logs with Slack alerts."] },
     { when: "2019 – Present", role: "Founder, Systems Builder & Creative Director", org: "Ochré (Ochre Store Ltd)", tag: "design",
-      pts: ["End-to-end delivery: Scoped, designed, and shipped 160+ custom digital-to-physical commissions across the UK, Ireland, Germany, Canada, and the US, handling client discovery, prototyping, fabrication, and international delivery.",
+      pts: ["End-to-end delivery: Scoped, designed, and shipped 167+ custom digital-to-physical commissions across the UK, Ireland, Germany, Canada, and the US, handling client discovery, prototyping, fabrication, and international delivery.",
             "Process & QA: Used root-cause analysis and practical QA checks to cut down production defects, tighten supplier handoffs, and standardise custom order workflows.",
             "Storefront & payments: Built the Ochré storefront and payment setup, connecting Stripe checkout, Shopify catalogue feeds, custom personalisation tools, and ACP/UCP/Base agent discovery."] },
     { when: "2026", role: "Tier 2 Technical Support", org: "Hapana · contract, remote", tag: "tech",
@@ -126,7 +126,7 @@ window.CONTENT = {
       {
         t: "2. Ochré: Creative Studio & Agentic Commerce Platform",
         scope: "Built an independent design studio and online store from scratch, combining digital design, physical fabrication, and payment infrastructure.",
-        craft: "Shipped 160+ custom commissions across Europe and North America, handling client scoping, root-cause fixes, and workflow updates across both the physical supply chain and the web storefront (Stripe, Shopify, ACP/UCP/Base).",
+        craft: "Shipped 167+ custom commissions across Europe and North America, handling client scoping, root-cause fixes, and workflow updates across both the physical supply chain and the web storefront (Stripe, Shopify, ACP/UCP/Base).",
         link: "https://www.ochrestore.co.uk",
         cta: "Visit Ochré Creative & Storefront →"
       },
@@ -134,6 +134,13 @@ window.CONTENT = {
         t: "3. Ochré IT: Manufacturing Workflow Automation",
         built: "Moved paper-based manufacturing operations into automated API pipelines with Make.com and n8n, cutting out manual handoffs and reporting errors.",
         stack: "Make.com · n8n · REST APIs · SQL · Process Automation"
+      },
+      {
+        t: "4. The Visual Vault: Personal Inspiration Archive (2019–2026)",
+        scope: "A personal archive of 2,925 saved posts collected over six to seven years and sorted into 59 themed batches — fashion, outfits, art, rooms, shoes, music, craft, and more — with a picture, video frame, and short brief for every single post.",
+        built: "Built like a codebase and organised like GitHub branches, designed to be flipped through like a mood board. Exported from Instagram saved posts, classified into collections, media downloaded and framed, with briefs written beside each picture.",
+        craft: "Six years of taste in one place — the raw material behind the next Ochré piece and the next Oak store idea, not just the finished work. Shown publicly as a curated, credited preview; the full 1.2 GB archive stays private.",
+        stack: "2,925 Saves · 59 Themed Batches · Automated Media Framing · Curated PDF Archive"
       }
     ]}
   ],
@@ -161,7 +168,8 @@ window.CONTENT = {
 
   building: [
     { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and FCA-ready audit trails.", link: "https://liffordsystems.com" },
-    { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" }
+    { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" },
+    { t: "The Visual Vault", d: "Turning six years of saved inspiration into one searchable archive. 2,925 posts, filed by theme, every one pictured and briefed. Coming to Selected Work soon." }
   ],
 
   contact: {
