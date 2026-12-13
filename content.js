@@ -141,6 +141,14 @@ window.CONTENT = {
         built: "Built like a codebase and organised like GitHub branches, designed to be flipped through like a mood board. Exported from Instagram saved posts, classified into collections, media downloaded and framed, with briefs written beside each picture.",
         craft: "Six years of taste in one place — the raw material behind the next Ochré piece and the next Oak store idea, not just the finished work. Shown publicly as a curated, credited preview; the full 1.2 GB archive stays private.",
         stack: "2,925 Saves · 59 Themed Batches · Automated Media Framing · Curated PDF Archive"
+      },
+      {
+        t: "5. Ochré Reel Builder: Automated 4K Vertical Video Pipeline",
+        problem: "Manually cutting, colour-matching, captioning, and audio-ducking multi-clip workshop footage into 9:16 social reels takes hours per edit.",
+        built: "A Python + FFmpeg mastering pipeline that assembles 90-second 4K (2160×3840) vertical reels with Lanczos upscaling, programmatic ASS subtitles and review cards, sidechain audio ducking (sidechaincompress), EBU R128 loudness normalisation (-14 LUFS), and optional speech-to-text testimonial extraction.",
+        stack: "Python · FFmpeg · ASS Subtitles · Sidechain Audio Ducking · Speech-to-Text",
+        link: "https://github.com/Lifford07/ochre-reel-builder",
+        cta: "View Pipeline on GitHub →"
       }
     ]}
   ],
