@@ -34,8 +34,8 @@ window.CONTENT = {
       { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true },
       { label: "Explore Ochré", href: "https://www.ochrestore.co.uk", external: true }
     ],
-    portrait: "ws-welcome.svg",
-    portraitAlt: "Segun Junaid in a striped apron beside a workshop participant, in front of a Welcome sign",
+    portrait: "ws-fop-flowers.svg",
+    portraitAlt: "Segun Junaid in black holding a bouquet beside the Fingerprint of Peace piece on its easel",
     stats: [
       { n: "~7 yrs", l: "Application engineering" },
       { n: "167+ pieces", l: "For 170+ clients across the UK, Europe, US & Canada" },
@@ -173,6 +173,7 @@ window.CONTENT = {
   ],
 
   gallery: [
+    { img: "ws-welcome.svg", ratio: 0.75, alt: "Segun Junaid in a striped apron beside a workshop participant, in front of a Welcome sign" },
     { img: "ws-fop-easel.svg", ratio: 0.75, alt: "Seggz with two guests beside the Fingerprint of Peace piece on its easel", fop: true },
     { img: "ws-seggz",  ratio: 0.75, alt: "Seggz beside the Fingerprint of Peace piece on its easel", fop: true },
     { img: "ws-table",  ratio: 0.75, alt: "Participants around the table answering the four questions on peace", fop: true },
