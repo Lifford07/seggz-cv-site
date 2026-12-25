@@ -22,12 +22,12 @@ window.CONTENT = {
   },
 
   hero: {
-    kicker: "Segun Junaid · SJ",
+    kicker: "Founder · Lifford Systems & Ochré",
     name: "Segun Junaid",
-    roles: ["Solutions & AI Integration Engineer", "Systems Security", "Founder of Lifford Systems & Ochré"],
+    roles: ["DevSecOps Security Architect", "Automated Compliance for Agentic Workflows", "Founder of Lifford Systems & Ochré"],
     line: [
-      "Computer Engineering graduate with 7+ years across SaaS, blockchain APIs, SCADA, and NHS IT engineering, plus 6+ years building products from scratch.",
-      "I build and harden AI agent workflows at Lifford Systems and run Ochré, an independent design and commerce studio with 167+ custom commissions shipped across Europe, the US, and Canada."
+      "I build AI agent governance and DevSecOps tools that keep agentic workflows controlled, auditable and safe to ship.",
+      "Application engineer for around seven years. Through Ochré, I also design glass, canvas and acrylic work — 167+ pieces for 170+ clients — and run community workshops."
     ],
     buttons: [
       { label: "Hire Me", href: "#contact", external: false },
@@ -37,9 +37,9 @@ window.CONTENT = {
     portrait: "portrait",
     portraitAlt: "Portrait of Segun Junaid",
     stats: [
-      { n: "7+ yrs", l: "Systems, API & Tier 2 Support" },
-      { n: "167+ Pieces", l: "Shipped Across UK, Europe, US & Canada" },
-      { n: "Node.js & Redis", l: "Atomic AI Guardrails" },
+      { n: "~7 yrs", l: "Application engineering" },
+      { n: "167+ pieces", l: "For 170+ clients across the UK, Europe, US & Canada" },
+      { n: "Node.js & Redis", l: "AI agent guardrails" },
       { n: "BEng + Crypto", l: "Computer Engineering & Cryptography" }
     ]
   },
@@ -57,7 +57,7 @@ window.CONTENT = {
 
   experience: [
     { when: "2026 – Present", role: "Founder & Builder", org: "Lifford Systems", tag: "tech",
-      pts: ["Built an open-source AI agent governance and FCA traceability middleware (lifford-audit) in Node.js and Redis Lua.",
+      pts: ["Built an open-source AI agent governance and audit-traceability middleware (lifford-audit) in Node.js and Redis Lua.",
             "Stops concurrent spend race conditions, enforces single-use approval mandates, redacts PII and API keys, and writes SHA-256 tamper-evident audit logs with Slack alerts."] },
     { when: "2019 – Present", role: "Founder, Systems Builder & Creative Director", org: "Ochré (Ochre Store Ltd)", tag: "design",
       pts: ["End-to-end delivery: Scoped, designed, and shipped 167+ custom digital-to-physical commissions across the UK, Ireland, Germany, Canada, and the US, handling client discovery, prototyping, fabrication, and international delivery.",
@@ -101,20 +101,20 @@ window.CONTENT = {
     "An Introduction to Glass Gilding · David Adrian Smith MBE, 2026 (in progress)"
   ],
 
-  skillsIntro: "Picked up across every role I’ve had, from enterprise SaaS, APIs, and blockchain engineering to service desks, data analysis, and AI governance.",
+  skillsIntro: "Security and governance first, built on application engineering: agentic workflows, APIs, production systems and the controls that keep them trustworthy.",
   highlights: [
-    { t: "AI Agent Guardrails & Concurrency", d: "Built atomic Redis Lua rate limits, single-use mandate verification, PII/secret redaction, and SHA-256 hash-chained audit logs for payment workflows." },
-    { t: "Front to back", d: "From networks, security/compliance audits, and databases through APIs and smart contracts to the front and back end of applications, plus the systems, protocols and SLAs that keep them running." }
+    { t: "AI agent governance & guardrails", d: "Built atomic Redis Lua rate limits, single-use mandate verification, PII/secret redaction, and SHA-256 hash-chained audit logs for payment workflows." },
+    { t: "Application engineering, front to back", d: "From networks, security/compliance audits, and databases through APIs and smart contracts to the front and back end of applications, plus the systems, protocols and SLAs that keep them running." }
   ],
   skills: [
-    { h: "AI Governance, Code & Blockchain", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "FCA Compliance Guardrails", "JavaScript", "Power BI", "PowerShell"] },
+    { h: "Agentic workflows & DevSecOps", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "Audit logging & compliance controls", "JavaScript", "Power BI", "PowerShell"] },
     { h: "Systems & Networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
-    { h: "Support & Tooling", items: ["Make.com & n8n automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
+    { h: "Automation & support tooling", items: ["Make.com & n8n automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
     { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "IIS Service Recovery", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
   ],
 
   work: [
-    { group: "Engineering & AI Systems", items: [
+    { group: "AI governance, systems & creative commerce", items: [
       {
         t: "1. Lifford Systems (lifford-audit): AI Agent Governance Middleware",
         problem: "When AI agents are connected to payment APIs, concurrent calls can bypass spending limits, replay single-use approvals, or leak credentials into logs.",
@@ -124,26 +124,34 @@ window.CONTENT = {
         cta: "View Code & Concurrency Stress Test →"
       },
       {
-        t: "2. Ochré: Creative Studio & Agentic Commerce Platform",
+        t: "2. SJ's Dashboard — Command Centre",
+        scope: "The app I use every day — and have used nearly every day since I built it. Made specifically for ADHD and visual learners, like me.",
+        built: "A place to dump thoughts from my memory, remind myself what matters, and run my day more efficiently.",
+        stack: "HTML · CSS · JavaScript · localStorage · GitHub Pages",
+        link: "https://lifford07.github.io/command-centre/",
+        cta: "Open Live Dashboard →"
+      },
+      {
+        t: "3. Ochré: Creative Studio & Agentic Commerce Platform",
         scope: "Built an independent design studio and online store from scratch, combining digital design, physical fabrication, and payment infrastructure.",
         craft: "Shipped 167+ custom commissions across Europe and North America, handling client scoping, root-cause fixes, and workflow updates across both the physical supply chain and the web storefront (Stripe, Shopify, ACP/UCP/Base).",
         link: "https://www.ochrestore.co.uk",
         cta: "Visit Ochré Creative & Storefront →"
       },
       {
-        t: "3. Ochré IT: Manufacturing Workflow Automation",
+        t: "4. Ochré IT: Manufacturing Workflow Automation",
         built: "Moved paper-based manufacturing operations into automated API pipelines with Make.com and n8n, cutting out manual handoffs and reporting errors.",
         stack: "Make.com · n8n · REST APIs · SQL · Process Automation"
       },
       {
-        t: "4. The Visual Vault: Personal Inspiration Archive (2019–2026)",
+        t: "5. The Visual Vault: Personal Inspiration Archive (2019–2026)",
         scope: "A personal archive of 2,925 saved posts collected over six to seven years and sorted into 59 themed batches — fashion, outfits, art, rooms, shoes, music, craft, and more — with a picture, video frame, and short brief for every single post.",
         built: "Built like a codebase and organised like GitHub branches, designed to be flipped through like a mood board. Exported from Instagram saved posts, classified into collections, media downloaded and framed, with briefs written beside each picture.",
         craft: "Six years of taste in one place — the raw material behind the next Ochré piece and the next Oak store idea, not just the finished work. Shown publicly as a curated, credited preview; the full 1.2 GB archive stays private.",
         stack: "2,925 Saves · 59 Themed Batches · Automated Media Framing · Curated PDF Archive"
       },
       {
-        t: "5. Ochré Reel Builder: Automated 4K Vertical Video Pipeline",
+        t: "6. Ochré Reel Builder: Automated 4K Vertical Video Pipeline",
         problem: "Manually cutting, colour-matching, captioning, and audio-ducking multi-clip workshop footage into 9:16 social reels takes hours per edit.",
         built: "A Python + FFmpeg mastering pipeline that assembles 90-second 4K (2160×3840) vertical reels with Lanczos upscaling, programmatic ASS subtitles and review cards, sidechain audio ducking (sidechaincompress), EBU R128 loudness normalisation (-14 LUFS), and optional speech-to-text testimonial extraction.",
         stack: "Python · FFmpeg · ASS Subtitles · Sidechain Audio Ducking · Speech-to-Text",
@@ -175,17 +183,17 @@ window.CONTENT = {
   gallerySlots: [],
 
   building: [
-    { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and FCA-ready audit trails.", link: "https://liffordsystems.com" },
+    { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and audit-ready trails.", link: "https://liffordsystems.com" },
     { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" },
     { t: "The Visual Vault", d: "Turning six years of saved inspiration into one searchable archive. 2,925 posts, filed by theme, every one pictured and briefed. Coming to Selected Work soon." }
   ],
 
   contact: {
-    heading: "Hiring or need an AI agent readiness check?",
-    line: "Available for remote UK Solutions Engineer, Developer Support Engineer, and AI/Backend roles, or fixed-fee FCA guardrail audits for startups shipping AI agents.",
+    heading: "Need agentic workflows you can trust?",
+    line: "Talk to me about DevSecOps, AI agent governance or application engineering work — or an agent readiness check before you ship.",
     ctas: [
       { label: "Hire Me", href: "mailto:segunjunaid1@gmail.com?subject=Hiring%20Inquiry%20-%20segunj.dev", external: false },
-      { label: "Book an AI Audit", href: "mailto:segun@liffordsystems.com,segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false },
+      { label: "Book an agent readiness check", href: "mailto:segun@liffordsystems.com,segunjunaid1@gmail.com?subject=AI%20Agent%20Readiness%20Audit", external: false },
       { label: "Visit Lifford Systems", href: "https://liffordsystems.com", external: true }
     ]
   }
