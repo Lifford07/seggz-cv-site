@@ -34,8 +34,8 @@ window.CONTENT = {
       { label: "View GitHub (lifford-audit)", href: "https://github.com/Lifford07/lifford-audit", external: true },
       { label: "Explore Ochré", href: "https://www.ochrestore.co.uk", external: true }
     ],
-    portrait: "portrait",
-    portraitAlt: "Portrait of Segun Junaid",
+    portrait: "ws-welcome.svg",
+    portraitAlt: "Segun Junaid in a striped apron beside a workshop participant, in front of a Welcome sign",
     stats: [
       { n: "~7 yrs", l: "Application engineering" },
       { n: "167+ pieces", l: "For 170+ clients across the UK, Europe, US & Canada" },
@@ -178,7 +178,8 @@ window.CONTENT = {
     { img: "ws-making", ratio: 1.26,  alt: "Participants gathered at the making table", fop: true },
     { img: "ws-group",  ratio: 1.5,   alt: "Families making the group piece (children's faces blurred)", fop: true },
     { img: "ws-piece",  ratio: 0.667, alt: "The group fingerprint piece in progress", fop: true },
-    { img: "ws-easel",  ratio: 0.667, alt: "Fingerprint of Peace on an easel with the OCHRÉ wordmark", fop: true }
+    { img: "ws-easel",  ratio: 0.667, alt: "Fingerprint of Peace on an easel with the OCHRÉ wordmark", fop: true },
+    { img: "portrait",  ratio: 0.667, alt: "Portrait of Segun Junaid" }
   ],
   gallerySlots: [],
 

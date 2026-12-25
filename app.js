@@ -6,7 +6,9 @@
   var get = function (path) { return path.split(".").reduce(function (o, k) { return o && o[k]; }, C); };
   var pic = function (stem, ratio, alt, sizes, eager) {
     var w = 480, h = Math.round(480 / ratio);
-    return '<img src="assets/img/' + stem + '-480.webp" srcset="assets/img/' + stem + "-480.webp 480w, assets/img/" + stem + '-960.webp 960w" sizes="' + (sizes || "(min-width:900px) 33vw, 92vw") +
+    var ext = /\.svg$/.test(stem) ? ".svg" : ".webp";
+    var base = ext === ".svg" ? stem.slice(0, -4) : stem;
+    return '<img src="assets/img/' + base + '-480' + ext + '" srcset="assets/img/' + base + "-480" + ext + " 480w, assets/img/" + base + '-960' + ext + ' 960w" sizes="' + (sizes || "(min-width:900px) 33vw, 92vw") +
       '" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="this.onerror=null;this.srcset=\'\'">';
   };
 
