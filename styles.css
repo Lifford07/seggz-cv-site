@@ -162,3 +162,38 @@ figcaption{padding:.6rem 0 0}figcaption strong{display:block;font:600 1.05rem/1.
 h2 small.sec-sub{display:block;margin-top:.7rem;font:italic 500 1.35rem/1.3 var(--disp);letter-spacing:0;text-transform:none;color:var(--bone);max-width:22rem}
 .light h2 small.sec-sub{color:var(--ink);opacity:.78}
 h2.wide small.sec-sub{max-width:46rem}
+
+/* ===== 2026-12-25 bold redesign layer: Pallav statement + glass depth ===== */
+body{background:radial-gradient(1100px 620px at 85% -10%,#16356b 0,transparent 60%),radial-gradient(900px 560px at -10% 22%,#0d2a5c 0,transparent 55%),var(--mid)}
+.bar{position:fixed;top:.85rem;left:50%;transform:translateX(-50%);width:min(100% - 1.4rem,1060px);z-index:50;padding:.55rem .7rem .55rem 1.15rem;border:1px solid rgba(244,243,239,.55);border-radius:999px;background:rgba(244,243,239,.88);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 22px 55px rgba(0,0,0,.42),inset 0 1px 0 #fff}
+.mono{color:var(--mid);background:var(--gold);width:2.45rem;height:2.45rem;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;box-shadow:0 8px 20px rgba(168,127,53,.45)}
+.bar nav{gap:.15rem;margin-left:auto}
+.bar nav a{color:var(--mid);padding:.62rem .78rem;border-radius:999px;font-size:.64rem}
+.bar nav a:hover{background:var(--mid);color:var(--gold)}
+.hero{min-height:100svh;padding:8.5rem 0 4.5rem;display:flex;flex-direction:column;justify-content:center}
+.lattice{opacity:.16}
+.hero-in{gap:2.6rem}
+.hero-text{background:linear-gradient(145deg,rgba(244,243,239,.13),rgba(244,243,239,.035));border:1px solid rgba(244,243,239,.22);border-radius:34px;padding:clamp(1.6rem,5vw,3.4rem);backdrop-filter:blur(20px) saturate(1.35);-webkit-backdrop-filter:blur(20px) saturate(1.35);box-shadow:0 34px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.kicker{display:inline-flex;padding:.5rem .9rem;border:1px solid rgba(198,168,90,.65);border-radius:999px;background:rgba(5,22,50,.45)}
+h1{font-size:clamp(4.2rem,15vw,9.5rem);line-height:.82;letter-spacing:-.035em;text-wrap:balance}
+.roles{font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.25;max-width:42rem}
+.lede{font-size:1.16rem}
+.btn{padding:.85rem 1.55rem;box-shadow:0 14px 34px rgba(198,168,90,.32)}
+.portrait{width:min(82vw,400px);padding:.7rem;border-radius:36px;background:linear-gradient(160deg,rgba(244,243,239,.22),rgba(244,243,239,.04));border:1px solid rgba(244,243,239,.28);backdrop-filter:blur(16px);box-shadow:0 34px 90px rgba(0,0,0,.5)}
+.portrait>img,.ph{border-radius:28px}
+.stats{gap:.8rem;background:transparent;border:0;margin-top:1.4rem}
+.stats div{border-radius:24px;padding:1.25rem;background:linear-gradient(150deg,rgba(244,243,239,.16),rgba(244,243,239,.045));border:1px solid rgba(244,243,239,.2);backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.3)}
+.stats dt{font-size:2.7rem}
+.sec{padding:6rem 0}
+h2{font-size:.85rem}
+h2 span{font-size:4.2rem}
+.card{background:linear-gradient(155deg,rgba(244,243,239,.13),rgba(244,243,239,.035));border:1px solid rgba(244,243,239,.18);border-radius:26px;padding:.7rem;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.25)}
+.frame{border-radius:19px;border:0}
+figcaption{padding:.9rem .45rem .45rem}
+figcaption strong{font-size:1.35rem}
+.now{gap:.8rem;background:transparent;border:0}
+.now li{border-radius:24px;background:linear-gradient(150deg,rgba(244,243,239,.14),rgba(244,243,239,.04));border:1px solid rgba(244,243,239,.18);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.32)}
+.hl div,.chips li{border-radius:20px;box-shadow:0 16px 40px rgba(5,22,50,.12)}
+.gallery figure{border-radius:22px;box-shadow:0 20px 50px rgba(5,22,50,.18)}
+@media(max-width:640px){.bar{top:.6rem}.bar nav a{padding:.55rem .5rem;font-size:.56rem;letter-spacing:.1em}.hero{padding-top:7rem}h1{font-size:clamp(3.9rem,17vw,5.6rem)}.stats{grid-template-columns:1fr 1fr}.sec{padding:4.5rem 0}}
+@media(min-width:960px){.hero{padding:9rem 0 5rem}.hero-in{grid-template-columns:1.45fr .85fr}.sec{padding:7.5rem 0}}
