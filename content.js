@@ -173,13 +173,14 @@ window.CONTENT = {
   ],
 
   gallery: [
-    { img: "ws-seggz",  ratio: 0.667, alt: "Seggz beside the Fingerprint of Peace piece on its easel", fop: true },
-    { img: "ws-table",  ratio: 1.731, alt: "Participants around the table answering the four questions on peace", fop: true },
-    { img: "ws-making", ratio: 1.26,  alt: "Participants gathered at the making table", fop: true },
-    { img: "ws-group",  ratio: 1.5,   alt: "Families making the group piece (children's faces blurred)", fop: true },
-    { img: "ws-piece",  ratio: 0.667, alt: "The group fingerprint piece in progress", fop: true },
-    { img: "ws-easel",  ratio: 0.667, alt: "Fingerprint of Peace on an easel with the OCHRÉ wordmark", fop: true },
-    { img: "portrait",  ratio: 0.667, alt: "Portrait of Segun Junaid" }
+    { img: "ws-fop-easel.svg", ratio: 0.75, alt: "Seggz with two guests beside the Fingerprint of Peace piece on its easel", fop: true },
+    { img: "ws-seggz",  ratio: 0.75, alt: "Seggz beside the Fingerprint of Peace piece on its easel", fop: true },
+    { img: "ws-table",  ratio: 0.75, alt: "Participants around the table answering the four questions on peace", fop: true },
+    { img: "ws-making", ratio: 0.75,  alt: "Participants gathered at the making table", fop: true },
+    { img: "ws-group",  ratio: 0.75,   alt: "Families making the group piece (children's faces blurred)", fop: true },
+    { img: "ws-piece",  ratio: 0.75, alt: "The group fingerprint piece in progress", fop: true },
+    { img: "ws-easel",  ratio: 0.75, alt: "Fingerprint of Peace on an easel with the OCHRÉ wordmark", fop: true },
+    { img: "portrait",  ratio: 0.75, alt: "Portrait of Segun Junaid" }
   ],
   gallerySlots: [],
 
