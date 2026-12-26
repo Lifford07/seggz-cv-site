@@ -157,6 +157,14 @@ window.CONTENT = {
         stack: "Python · FFmpeg · ASS Subtitles · Sidechain Audio Ducking · Speech-to-Text",
         link: "https://github.com/Lifford07/ochre-reel-builder",
         cta: "View Pipeline on GitHub →"
+      },
+      {
+        t: "7. Ochré DeFiLlama Dashboard: Capital Accumulation Radar",
+        problem: "Short term crypto hype hides whether real capital is actually accumulating on a network.",
+        built: "A DeFiLlama dashboard filtering TVL, stablecoin cash and app fees across 365 to 30 day windows, with an Accumulation Index, BTC dominance and coin versus BTC relative performance, live chart links and an honest dated snapshot fallback.",
+        stack: "JavaScript · DeFiLlama API · TradingView · DexScreener",
+        link: "https://segunj.dev/ochre-defillama-dashboard/",
+        cta: "Open Live Dashboard →"
       }
     ]}
   ],

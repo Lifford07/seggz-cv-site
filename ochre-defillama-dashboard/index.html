@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCHRÉ • DeFiLlama Momentum Dashboard</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --midnight: #051632;
+      --midnight-2: #071836;
+      --charcoal: #2C3344;
+      --gold: #C6A85A;
+      --antique-gold: #A87F35;
+      --gold-ink: #6E4F1C;
+      --porcelain: #F4F3EF;
+      --bone: #E0CDA8;
+      --line: rgba(198, 168, 90, 0.22);
+      --line-strong: rgba(198, 168, 90, 0.42);
+      --glass-bg: rgba(44, 51, 68, 0.34);
+      --card-bg: rgba(7, 24, 54, 0.72);
+      --card-hover: rgba(44, 51, 68, 0.52);
+      --pos: #4E7D5E;
+      --pos-bright: #68a67d;
+      --neg: #B0473A;
+      --neg-bright: #d96557;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(198, 168, 90, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(44, 51, 68, 0.55) 0%, transparent 50%),
+        linear-gradient(155deg, var(--midnight) 0%, var(--midnight-2) 55%, #030d1f 100%);
+      color: var(--porcelain);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 28px 20px 48px;
+      padding-bottom: max(48px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      line-height: 1.45;
+    }
+    button, input { min-height: 36px; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .crest-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: radial-gradient(circle, rgba(198, 168, 90, 0.18), rgba(5, 22, 50, 0.85));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--bone);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(198, 168, 90, 0.1);
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bone);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--antique-gold));
+      color: var(--midnight);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-gold:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Top Grid: Glass Accumulation Index + Noise Funnel */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Frosted Glass Accumulation Index Card */
+    .glass-index-card {
+      background: linear-gradient(145deg, rgba(44, 51, 68, 0.42), rgba(7, 24, 54, 0.48));
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(224, 205, 168, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .card-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--porcelain);
+      margin-top: 2px;
+    }
+
+    .card-plain-sub {
+      font-size: 12px;
+      color: var(--bone);
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .gauge-box {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 18px auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .gauge-svg {
+      width: 196px;
+      height: 196px;
+      transform: rotate(135deg);
+    }
+
+    .gauge-track {
+      fill: none;
+      stroke: rgba(224, 205, 168, 0.12);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 424;
+      stroke-dashoffset: 106;
+    }
+
+    .gauge-fill {
+      fill: none;
+      stroke: url(#ochreGoldGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 424;
+      stroke-dashoffset: 424;
+      filter: drop-shadow(0 0 10px rgba(198, 168, 90, 0.45));
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .gauge-pct {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .gauge-caption {
+      font-size: 11px;
+      color: var(--bone);
+      margin-top: 6px;
+      max-width: 130px;
+    }
+
+    .index-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--bone);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Right Panel: Noise-Filtering Funnel + Selected Chain Breakdown */
+    .funnel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .funnel-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .funnel-btn {
+      background: rgba(44, 51, 68, 0.35);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .funnel-btn:hover {
+      border-color: var(--gold);
+      background: rgba(44, 51, 68, 0.6);
+    }
+
+    .funnel-btn.active {
+      background: linear-gradient(145deg, rgba(198, 168, 90, 0.2), rgba(168, 127, 53, 0.12));
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .funnel-step-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .funnel-main-lbl {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--porcelain);
+      margin-top: 4px;
+    }
+
+    .funnel-sub-lbl {
+      font-size: 11px;
+      color: var(--bone);
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    /* Selected Chain Visual Bar Stage */
+    .inspect-box {
+      background: rgba(5, 22, 50, 0.65);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .inspect-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-toggle {
+      display: inline-flex;
+      background: rgba(44, 51, 68, 0.5);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .toggle-opt {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--bone);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-opt.active {
+      background: var(--gold);
+      color: var(--midnight);
+    }
+
+    .bars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      height: 130px;
+      align-items: end;
+      padding-top: 22px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .bar-col {
+      width: 42px;
+      min-height: 10px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--gold), var(--antique-gold));
+      position: relative;
+      transition: height 0.5s ease;
+    }
+
+    .bar-col.neg {
+      background: linear-gradient(180deg, var(--neg-bright), var(--neg));
+    }
+
+    .bar-num {
+      position: absolute;
+      top: -21px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--porcelain);
+      white-space: nowrap;
+    }
+
+    .bar-caption {
+      text-align: center;
+    }
+
+    .bar-caption strong {
+      display: block;
+      font-size: 12px;
+      color: var(--porcelain);
+    }
+
+    .bar-caption span {
+      display: block;
+      font-size: 10px;
+      color: var(--bone);
+      opacity: 0.75;
+    }
+
+    /* Leaderboard Table */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      background: rgba(5, 22, 50, 0.85);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--porcelain);
+      font-size: 13px;
+      outline: none;
+      width: 220px;
+    }
+
+    .search-box::placeholder { color: rgba(224, 205, 168, 0.5); }
+
+    .pill-filter {
+      background: rgba(44, 51, 68, 0.45);
+      border: 1px solid var(--line);
+      color: var(--bone);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-filter.active {
+      background: var(--gold);
+      color: var(--midnight);
+      border-color: var(--gold);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      cursor: pointer;
+      vertical-align: bottom;
+      user-select: none;
+    }
+
+    th:hover .th-crypto { color: var(--gold); }
+
+    /* Crypto Term BIG, Non-Technical Term SMALL */
+    .th-crypto {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--porcelain);
+      letter-spacing: -0.01em;
+    }
+
+    .th-plain {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--bone);
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+
+    td {
+      padding: 15px 14px;
+      border-bottom: 1px solid rgba(198, 168, 90, 0.1);
+      font-size: 14px;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover { background: rgba(198, 168, 90, 0.08); }
+    tbody tr.selected-row { background: rgba(198, 168, 90, 0.14); }
+
+    .chain-cell strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--porcelain);
+    }
+
+    .chain-cell span {
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .val-main {
+      font-weight: 600;
+      color: var(--porcelain);
+    }
+
+    .val-sub {
+      display: block;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .pos { color: var(--pos-bright); font-weight: 600; }
+    .neg { color: var(--neg-bright); font-weight: 600; }
+    .muted { color: var(--bone); opacity: 0.65; }
+
+    .signal-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-strong {
+      background: rgba(78, 125, 94, 0.25);
+      color: #8fd1a6;
+      border: 1px solid rgba(104, 166, 125, 0.45);
+    }
+
+    .badge-steady {
+      background: rgba(198, 168, 90, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--line-strong);
+    }
+
+    .badge-cool {
+      background: rgba(176, 71, 58, 0.2);
+      color: #eba096;
+      border: 1px solid rgba(176, 71, 58, 0.4);
+    }
+
+    /* Editorial Note Footer */
+    .editorial-card {
+      background: rgba(44, 51, 68, 0.35);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .editorial-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+
+    .editorial-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      font-size: 12px;
+      color: var(--bone);
+    }
+
+    .editorial-points strong {
+      display: block;
+      color: var(--porcelain);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .status-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+      padding: 12px 18px; border-radius: 16px; font-size: 13px; color: var(--bone);
+      background: rgba(198,168,90,0.09); border: 1px solid var(--line-strong);
+    }
+    .status-banner strong { color: var(--gold); }
+    .status-banner a { color: var(--gold); }
+    .note-line { font-size: 12px; color: var(--bone); opacity: 0.82; margin-top: 10px; line-height: 1.55; }
+    .gauge-note { font-size: 11px; color: var(--bone); opacity: 0.75; margin-top: 10px; line-height: 1.5; }
+    .history-tag { display: block; font-size: 11px; color: var(--bone); opacity: 0.8; margin-top: 2px; }
+    .chart-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: rgba(198,168,90,0.12); color: var(--gold);
+      font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; min-height: 36px;
+    }
+    .chart-btn:hover { background: rgba(198,168,90,0.24); }
+    .chart-btn.secondary { background: transparent; color: var(--bone); font-weight: 600; }
+    .no-chart { font-size: 11px; color: var(--bone); opacity: 0.72; line-height: 1.45; display: block; max-width: 170px; }
+    .inspect-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dom-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+    .dom-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+    .dom-explain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0 6px; font-size: 12.5px; color: var(--bone); line-height: 1.55; }
+    .dom-explain strong { display: block; color: var(--porcelain); font-size: 13px; margin-bottom: 3px; }
+    .dom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin-top: 14px; }
+    .dom-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 11px 14px; border: 1px solid rgba(198,168,90,0.14); border-radius: 14px; background: rgba(44,51,68,0.28);
+    }
+    .dom-coin strong { display: block; font-size: 14px; color: var(--porcelain); }
+    .dom-coin span { font-size: 11px; color: var(--gold); }
+    .dom-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    @media (max-width: 980px) { .dom-explain { grid-template-columns: 1fr; } .dom-grid { grid-template-columns: 1fr; } }
+    .btn-gold:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+    @media (max-width: 980px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .funnel-steps { grid-template-columns: repeat(2, 1fr); }
+      .editorial-card { grid-template-columns: 1fr; }
+      .editorial-points { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 40px; }
+      .brand-header, .funnel-card, .table-card, .glass-index-card { padding: 18px 16px; }
+      .search-box { width: 100%; }
+      .controls-row { width: 100%; }
+      .table-wrap { overflow-x: visible; }
+      table { min-width: 0; }
+      thead { display: none; }
+      tbody tr {
+        display: block; padding: 10px 4px; margin-bottom: 12px;
+        border: 1px solid var(--line); border-radius: 16px; background: rgba(44,51,68,0.28);
+      }
+      tbody td {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        padding: 8px 12px; border-bottom: 1px solid rgba(198,168,90,0.08); text-align: right;
+      }
+      tbody td:last-child { border-bottom: none; }
+      tbody td::before {
+        content: attr(data-label); font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--bone); opacity: 0.75; text-align: left;
+      }
+      tbody td.chain-cell { text-align: left; }
+      .bars-row { gap: 8px; }
+      .bar-col { width: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-lockup">
+        <div class="crest-box" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C27 10 23 14 23 19C23 23 26 26 30 27C22 29 16 35 16 43C16 48 20 52 25 52H39C44 52 48 48 48 43C48 35 42 29 34 27C38 26 41 23 41 19C41 14 37 10 32 10Z" stroke="#C6A85A" stroke-width="2.2"/>
+            <path d="M16 32C10 28 7 21 9 15C14 17 19 21 21 27" stroke="#A87F35" stroke-width="2" stroke-linecap="round"/>
+            <path d="M48 32C54 28 57 21 55 15C50 17 45 21 43 27" stroke="#A87F35" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="18" r="4" stroke="#E0CDA8" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OCHRÉ</div>
+          <div class="brand-sub">On-Chain Resilience &amp; Capital Accumulation Intelligence</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-pill"><span class="pulse-dot"></span> <span id="statusPill">Snapshot loaded</span></div>
+        <button class="btn-gold" id="refreshBtn">Refresh Data</button>
+      </div>
+    </header>
+
+    <div class="status-banner" id="dataStatus" role="status" aria-live="polite">
+      <span id="dataStatusText"><strong>Snapshot data</strong> from DeFiLlama. Checking for a live update…</span>
+      <span>Source: <a href="https://defillama.com/chains" target="_blank" rel="noopener">defillama.com/chains</a></span>
+    </div>
+
+    <!-- Top Section: Frosted-Glass Accumulation Index + Noise Funnel -->
+    <section class="top-grid">
+      <!-- Glass Accumulation Index -->
+      <div class="glass-index-card">
+        <div>
+          <div class="card-kicker">Market Breadth</div>
+          <div class="card-heading">Accumulation Index</div>
+          <div class="card-plain-sub">Networks gaining real capital in active window</div>
+        </div>
+
+        <div class="gauge-box">
+          <svg class="gauge-svg" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="ochreGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#A87F35" />
+                <stop offset="100%" stop-color="#C6A85A" />
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="80" cy="80" r="67.5"></circle>
+            <circle class="gauge-fill" id="gaugeArc" cx="80" cy="80" r="67.5"></circle>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-pct" id="gaugePct">--%</div>
+            <div class="gauge-caption" id="gaugeCaption">Positive 365d breadth</div>
+          </div>
+        </div>
+
+        <div class="index-footer">
+          <span id="passingCount">0 of 0 chains passing</span>
+          <span style="color: var(--gold); font-weight: 600;" id="activeStageLabel">Stage 1: Full Year</span>
+        </div>
+        <div class="gauge-note" id="gaugeNote"></div>
+      </div>
+
+      <!-- Progressive Noise-Filtering Funnel & Inspector -->
+      <div class="funnel-card">
+        <div>
+          <div class="card-kicker">Signal Over Noise</div>
+          <div class="card-heading">Progressive Timeframe Funnel</div>
+          <div class="card-plain-sub">Start with true full-year winners (365d only), then narrow down to block short-term hype</div>
+        </div>
+
+        <div class="funnel-steps" id="funnelSteps">
+          <button class="funnel-btn active" data-stage="365">
+            <div class="funnel-step-tag">Step 1 • Broad Base</div>
+            <div class="funnel-main-lbl">365d Growth</div>
+            <div class="funnel-sub-lbl">True 365d only</div>
+          </button>
+          <button class="funnel-btn" data-stage="180">
+            <div class="funnel-step-tag">Step 2 • Half-Year</div>
+            <div class="funnel-main-lbl">180d Growth</div>
+            <div class="funnel-sub-lbl">6-month retention</div>
+          </button>
+          <button class="funnel-btn" data-stage="90">
+            <div class="funnel-step-tag">Step 3 • Quarter</div>
+            <div class="funnel-main-lbl">90d Growth</div>
+            <div class="funnel-sub-lbl">3-month confirmation</div>
+          </button>
+          <button class="funnel-btn" data-stage="30">
+            <div class="funnel-step-tag">Step 4 • Current</div>
+            <div class="funnel-main-lbl">30d Growth</div>
+            <div class="funnel-sub-lbl">Active momentum</div>
+          </button>
+        </div>
+
+        <!-- Selected Network Multi-Timeframe Chart -->
+        <div class="inspect-box">
+          <div class="inspect-header">
+            <div>
+              <div style="font-size: 16px; font-weight: 700; color: var(--gold);" id="inspectName">Ink</div>
+              <div style="font-size: 12px; color: var(--bone);" id="inspectMeta">Click any network below to inspect its trajectory</div>
+            </div>
+            <div class="inspect-actions">
+              <span id="inspectChart"></span>
+              <div class="metric-toggle">
+              <button class="toggle-opt active" id="modeStables">Stablecoins %</button>
+                <button class="toggle-opt" id="modeTvl">TVL %</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bars-row" id="barsRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Leaderboard Table -->
+    <section class="table-card">
+      <div class="table-top">
+        <div>
+          <div class="card-kicker">Filtered Watchlist</div>
+          <div class="card-heading">Top Performing Blockchain Networks</div>
+          <div class="card-plain-sub">Primary metrics in bold • Plain-English explanations underneath</div>
+        </div>
+
+        <div class="controls-row">
+          <input type="text" class="search-box" id="searchInput" placeholder="Search network..." />
+          <button class="pill-filter active" data-tier="all">All Chains</button>
+          <button class="pill-filter" data-tier="niche">Niche (#10–#65)</button>
+          <button class="pill-filter" data-tier="strict">Strict All-4 Green</button>
+        </div>
+      </div>
+
+      <div class="note-line" id="tableNote" role="status"></div>
+      <div class="note-line">Strict All-4 Green means stablecoin cash is up in all four windows: 30d, 90d, 180d and 365d. Click a row to inspect it above; the Live Chart button opens that coin's TradingView chart in a new tab.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">
+                <span class="th-crypto">Network</span>
+                <span class="th-plain">Blockchain &amp; Rank</span>
+              </th>
+              <th data-sort="stables">
+                <span class="th-crypto">Stablecoin Cap</span>
+                <span class="th-plain">Cash Deployed</span>
+              </th>
+              <th data-sort="stables90">
+                <span class="th-crypto">Stablecoins (90d)</span>
+                <span class="th-plain">Cash Inflows</span>
+              </th>
+              <th data-sort="tvl">
+                <span class="th-crypto">TVL Held</span>
+                <span class="th-plain">Total Deposits</span>
+              </th>
+              <th data-sort="tvl180">
+                <span class="th-crypto">TVL (180d / 365d)</span>
+                <span class="th-plain">Long-Term Retention</span>
+              </th>
+              <th data-sort="fees30">
+                <span class="th-crypto">30d App Fees</span>
+                <span class="th-plain">Real Usage</span>
+              </th>
+              <th data-sort="score">
+                <span class="th-crypto">Conviction</span>
+                <span class="th-plain">Health Signal</span>
+              </th>
+              <th>
+                <span class="th-crypto">Live Chart</span>
+                <span class="th-plain">TradingView, USDT pair</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="8" style="text-align:center; padding: 28px; color: var(--bone);">
+                Loading live DefiLlama TVL, Stablecoin, and App Fee metrics...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BTC Dominance -->
+    <section class="dom-card">
+      <div class="dom-head">
+        <div>
+          <div class="card-kicker">Bitcoin Dominance</div>
+          <div class="card-heading">BTC.D and Coins vs Bitcoin</div>
+          <div class="card-plain-sub">Is money rotating into Bitcoin, or out of it into everything else?</div>
+        </div>
+        <div class="dom-links">
+          <a class="chart-btn" href="https://www.tradingview.com/chart/?symbol=CRYPTOCAP%3ABTC.D" target="_blank" rel="noopener">BTC.D live chart ↗</a>
+          <a class="chart-btn secondary" href="https://www.tradingview.com/chart/?symbol=BINANCE%3ABTCUSDT" target="_blank" rel="noopener">BTCUSDT ↗</a>
+        </div>
+      </div>
+      <div class="dom-explain">
+        <div>
+          <strong>What BTC.D means</strong>
+          BTC dominance is Bitcoin's share of the whole crypto market's value. At 55%, more than half of all crypto money sits in Bitcoin.
+        </div>
+        <div>
+          <strong>Reading it</strong>
+          BTC.D rising usually means money is rotating into Bitcoin and altcoins struggle. BTC.D falling while Bitcoin's price holds or rises usually means money is rotating out into altcoins.
+        </div>
+        <div>
+          <strong>Coin vs BTC pairs</strong>
+          A pair like SOLBTC prices Solana in Bitcoin, not dollars. If SOLBTC rises, Solana is beating Bitcoin, even on a day when both fall in dollar terms.
+        </div>
+      </div>
+      <div class="note-line" id="domStatus" role="status">Loading the 30-day comparison against Bitcoin…</div>
+      <div class="dom-grid" id="domGrid"></div>
+      <div class="note-line" id="dexHypeNote">
+        <strong style="color: var(--gold);">DEX fallback for HYPE:</strong>
+        there is no live HYPEBTC pair on Binance or OKX (checked 26 Dec 2026), so the HYPE row links to the strongest decentralised pair instead:
+        <a href="https://dexscreener.com/hyperevm/0x0d6ecb912b6ee160e95bc198b618acc1bcb92525" target="_blank" rel="noopener" style="color: var(--gold);">UBTC/WHYPE on Project X (HyperEVM) via DexScreener ↗</a>.
+        <span id="dexHypeStats">At the 26 Dec 2026 check it held about $4.94M of liquidity with about $510K of 24h volume, the deepest HYPE-versus-Bitcoin pool found.</span>
+        UBTC is Unit's wrapped Bitcoin on Hyperliquid and WHYPE is wrapped HYPE. The pool is quoted Bitcoin-in-HYPE, so read it the other way round from a HYPEBTC chart: a rising chart there means Bitcoin is beating HYPE.
+      </div>
+      <div class="note-line" id="domNoCoin"></div>
+      <div class="note-line">Centralised-exchange charts open on TradingView; the HYPE DEX fallback opens on DexScreener. This is market context, not financial advice.</div>
+    </section>
+
+    <!-- Editorial Note -->
+    <section class="editorial-card">
+      <div class="editorial-title">Why Not Just Check DefiLlama Directly?</div>
+      <div class="editorial-points">
+        <div>
+          <strong>1. Beyond the 30-Day Cutoff</strong>
+          DefiLlama's main table stops at 30 days. Computing 180d and 365d deltas reveals full-cycle winners.
+        </div>
+        <div>
+          <strong>2. Multi-Stage Noise Filtering</strong>
+          Narrowing from 1-Year down to 30-Day growth filters out one-week airdrop mercenaries.
+        </div>
+        <div>
+          <strong>3. Unified Cash + Usage View</strong>
+          Combining Stablecoin Inflows with 30d App Fees confirms real demand rather than idle deposits.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WATCHLIST = [
+      'Ink', 'Base', 'Hyperliquid L1', 'Robinhood Chain', 'X Layer',
+      'Arc', 'Tempo', 'Stellar', 'Avalanche', 'OP Mainnet',
+      'Sui', 'Provenance', 'Arbitrum', 'Solana', 'Ethereum', 'Polygon'
+    ];
+
+    const SNAPSHOT_AS_OF = "2026-12-26T14:43:18.082301+00:00";
+    const SNAPSHOT_DATA = [{"name": "Ink", "rank": 22, "tvl": 174344974, "stables": 721015972, "fees30": 5432401, "tvl30": -16.12, "tvl90": -16.71, "tvl180": 37.02, "tvl365": -63.4, "stables30": 66.42, "stables90": 317.7, "stables180": 376.96, "stables365": 126.52, "score": 5}, {"name": "Base", "rank": 2, "tvl": 4171854759, "stables": 5067781686, "fees30": 67696841, "tvl30": -12.07, "tvl90": -33.14, "tvl180": 2.74, "tvl365": -4.46, "stables30": 5.94, "stables90": 0.39, "stables180": 5.42, "stables365": 10.53, "score": 5}, {"name": "Hyperliquid L1", "rank": 6, "tvl": 2351943089, "stables": 5679259171, "fees30": 169342521, "tvl30": 5.85, "tvl90": -14.09, "tvl180": 72.3, "tvl365": 65.47, "stables30": -2.6, "stables90": -25.95, "stables180": -4.26, "stables365": 20.11, "score": 2}, {"name": "Robinhood Chain", "rank": 8, "tvl": 1014345919, "stables": 924437346, "fees30": 24043272, "tvl30": 5.59, "tvl90": -1.19, "tvl180": 641354250.63, "tvl365": null, "stables30": -6.0, "stables90": -10.55, "stables180": 295.77, "stables365": null, "score": 2}, {"name": "X Layer", "rank": 19, "tvl": 265698444, "stables": 1308395854, "fees30": 1228279, "tvl30": 43.52, "tvl90": 45.58, "tvl180": 210.68, "tvl365": 1077.39, "stables30": -8.42, "stables90": -17.93, "stables180": -28.11, "stables365": 3664.33, "score": 2}, {"name": "Arc", "rank": 11, "tvl": 571005258, "stables": 1895131480, "fees30": 1897983, "tvl30": -3.25, "tvl90": 11.38, "tvl180": null, "tvl365": null, "stables30": 10.86, "stables90": 317.65, "stables180": null, "stables365": null, "score": 5}, {"name": "Tempo", "rank": 26, "tvl": 66402882, "stables": 1093283084, "fees30": 61734, "tvl30": -23.59, "tvl90": 1.9, "tvl180": 338.75, "tvl365": null, "stables30": 34.81, "stables90": 266.02, "stables180": 3401.93, "stables365": null, "score": 4}, {"name": "Stellar", "rank": 21, "tvl": 180217670, "stables": 618654637, "fees30": 8890404, "tvl30": -3.98, "tvl90": -32.7, "tvl180": -10.45, "tvl365": 8.18, "stables30": 52.41, "stables90": 54.14, "stables180": 121.92, "stables365": 190.95, "score": 4}, {"name": "Avalanche", "rank": 14, "tvl": 418809372, "stables": 922073363, "fees30": 7423383, "tvl30": -3.16, "tvl90": -33.67, "tvl180": -9.8, "tvl365": -63.69, "stables30": 14.6, "stables90": -6.91, "stables180": -4.68, "stables365": -40.81, "score": 2}, {"name": "OP Mainnet", "rank": 16, "tvl": 393022173, "stables": 578112593, "fees30": 6037213, "tvl30": 4.06, "tvl90": -18.22, "tvl180": 46.66, "tvl365": 37.35, "stables30": 24.62, "stables90": 2.78, "stables180": 8.1, "stables365": 2.41, "score": 5}, {"name": "Sui", "rank": 17, "tvl": 387813785, "stables": 575936518, "fees30": 2897134, "tvl30": 5.79, "tvl90": -28.14, "tvl180": -6.55, "tvl365": -56.78, "stables30": -8.9, "stables90": 21.74, "stables180": 30.87, "stables365": 23.52, "score": 3}, {"name": "Provenance", "rank": 20, "tvl": 210966654, "stables": 251559152, "fees30": 1761, "tvl30": 75.0, "tvl90": 29.29, "tvl180": 125.49, "tvl365": 156.11, "stables30": -19.83, "stables90": -45.83, "stables180": -52.87, "stables365": -10.56, "score": 1}, {"name": "Arbitrum", "rank": 7, "tvl": 1103039177, "stables": 3090249538, "fees30": 14805398, "tvl30": -9.3, "tvl90": -22.65, "tvl180": -3.85, "tvl365": -60.79, "stables30": -29.29, "stables90": -31.58, "stables180": -29.27, "stables365": -63.89, "score": 1}, {"name": "Solana", "rank": 3, "tvl": 4092741714, "stables": 12347084405, "fees30": 189708759, "tvl30": -12.16, "tvl90": -38.63, "tvl180": -15.37, "tvl365": -50.1, "stables30": -4.58, "stables90": -18.75, "stables180": -12.79, "stables365": -19.79, "score": 1}, {"name": "Ethereum", "rank": 1, "tvl": 33647310321, "stables": 129754878468, "fees30": 368145645, "tvl30": -7.97, "tvl90": -32.87, "tvl180": -3.12, "tvl365": -48.42, "stables30": 1.84, "stables90": -9.28, "stables180": -13.97, "stables365": -18.61, "score": 2}, {"name": "Polygon", "rank": 10, "tvl": 595941267, "stables": 2467102586, "fees30": 33156211, "tvl30": 0.25, "tvl90": -23.9, "tvl180": -38.01, "tvl365": -49.4, "stables30": -15.13, "stables90": -15.06, "stables180": -12.36, "stables365": 1.42, "score": 1}];
+    // Verified 26 Dec 2026 against Binance and OKX instrument lists.
+    // Chains with no native coin, or no verified USDT chart, get no chart button.
+    // HYPE has no HYPEBTC pair on Binance or OKX, so its vs-BTC link falls
+    // back to the strongest decentralised pool found that day (DexScreener,
+    // cross-checked on GeckoTerminal): Project X UBTC/WHYPE on HyperEVM,
+    // about $4.94M liquidity and $510K 24h volume. Token contracts match
+    // Hyperliquid's own spot metadata (UBTC) and canonical WHYPE.
+    const COINS = {
+      'Hyperliquid L1': { sym: 'HYPE', tv: 'BINANCE:HYPEUSDT', btcPair: null,
+        dexBtc: { label: 'HYPE vs BTC · DEX', url: 'https://dexscreener.com/hyperevm/0x0d6ecb912b6ee160e95bc198b618acc1bcb92525' } },
+      'X Layer': { sym: 'OKB', tv: 'OKX:OKBUSDT', btcPair: 'OKX:OKBBTC' },
+      'Stellar': { sym: 'XLM', tv: 'BINANCE:XLMUSDT', btcPair: null },
+      'Avalanche': { sym: 'AVAX', tv: 'BINANCE:AVAXUSDT', btcPair: 'BINANCE:AVAXBTC' },
+      'OP Mainnet': { sym: 'OP', tv: 'BINANCE:OPUSDT', btcPair: null },
+      'Sui': { sym: 'SUI', tv: 'BINANCE:SUIUSDT', btcPair: 'BINANCE:SUIBTC' },
+      'Arbitrum': { sym: 'ARB', tv: 'BINANCE:ARBUSDT', btcPair: 'BINANCE:ARBBTC' },
+      'Solana': { sym: 'SOL', tv: 'BINANCE:SOLUSDT', btcPair: 'BINANCE:SOLBTC' },
+      'Ethereum': { sym: 'ETH', tv: 'BINANCE:ETHUSDT', btcPair: 'BINANCE:ETHBTC' },
+      'Polygon': { sym: 'POL', tv: 'BINANCE:POLUSDT', btcPair: null }
+    };
+    const NO_COIN = {
+      'Ink': 'INK token not launched yet, so no chart',
+      'Base': 'No native coin (uses ETH), so no chart',
+      'Robinhood Chain': 'No native coin, so no chart',
+      'Arc': 'No native coin (USDC gas), so no chart',
+      'Tempo': 'No native coin, so no chart',
+      'Provenance': 'HASH has no verified USDT chart'
+    };
+    const tvUrl = (symbol) => 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol);
+    // Escape anything interpolated into HTML, so API-derived strings can
+    // never break out of markup or attributes.
+    const escHtml = (s) => String(s).replace(/[&<>"']/g, (ch) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const has365 = (c) => c.stables365 !== null && c.stables365 !== undefined || c.tvl365 !== null && c.tvl365 !== undefined;
+
+    // A percentage built on a near-zero base is noise, not signal: treat
+    // anything beyond +/-10,000% as insufficient base rather than showing it.
+    const PCT_FIELDS = ['tvl30','tvl90','tvl180','tvl365','stables30','stables90','stables180','stables365'];
+    function sanitise(c) {
+      PCT_FIELDS.forEach(f => { if (typeof c[f] === 'number' && Math.abs(c[f]) > 10000) c[f] = null; });
+      return c;
+    }
+
+    let chainsData = SNAPSHOT_DATA.map(c => sanitise({ ...c }));
+    let dataState = 'snapshot'; // 'snapshot' | 'partial' | 'live'
+    let selectedName = 'Ink';
+    let funnelStage = 365; // 365 -> 180 -> 90 -> 30
+    let chartMode = 'stables'; // 'stables' or 'tvl'
+    let tierFilter = 'all'; // 'all', 'niche', 'strict'
+    let sortKey = 'stables90';
+    let sortAsc = false;
+
+    const fmtUSD = (n) => {
+      if (!n || isNaN(n)) return '$0';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      return '$' + n.toFixed(0);
+    };
+
+    const fmtPct = (v) => {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      if (Math.abs(v) >= 10000) return (v >= 0 ? '>+' : '<-') + '10,000%';
+      return `${v >= 0 ? '+' : ''}${v.toLocaleString('en-GB', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%`;
+    };
+
+    const pctCls = (v) => {
+      if (v === null || v === undefined || isNaN(v)) return 'muted';
+      return v >= 0 ? 'pos' : 'neg';
+    };
+
+    const calcDelta = (series, daysAgo, getter) => {
+      if (!series || series.length < 2) return null;
+      const latest = series[series.length - 1];
+      const latestVal = getter(latest);
+      const targetTs = Number(latest.date) - daysAgo * 86400;
+
+      let closest = series[0];
+      let bestDiff = Math.abs(Number(series[0].date) - targetTs);
+      for (const item of series) {
+        const diff = Math.abs(Number(item.date) - targetTs);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          closest = item;
+        }
+      }
+      // Require data point within 20 days of target window so new chains don't show misleading 365d numbers
+      if (bestDiff > 20 * 86400) return null;
+      const pastVal = getter(closest);
+      // Minimum base: under $1M back then, the percentage is meaningless.
+      if (!pastVal || pastVal < 1000000) return null;
+      return ((latestVal - pastVal) / pastVal) * 100;
+    };
+
+    function fmtAsOf(iso) {
+      const d = new Date(iso);
+      return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+    }
+
+    function setStatus(html, pill) {
+      document.getElementById('dataStatusText').innerHTML = html;
+      if (pill) document.getElementById('statusPill').textContent = pill;
+    }
+
+    async function fetchJson(url, timeoutMs) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs || 9000);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally { clearTimeout(timer); }
+    }
+
+    async function fetchJsonRetry(url) {
+      let lastErr;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try { return await fetchJson(url); }
+        catch (e) {
+          lastErr = e;
+          if (attempt === 0) await new Promise(r => setTimeout(r, 700));
+        }
+      }
+      throw lastErr;
+    }
+
+    let fetching = false;
+    async function fetchAllData() {
+      if (fetching) return;
+      fetching = true;
+      const btn = document.getElementById('refreshBtn');
+      btn.disabled = true;
+      btn.textContent = 'Refreshing…';
+      setStatus('<strong>' + (dataState === 'live' ? 'Live data' : dataState === 'partial' ? 'Partial live data' : 'Snapshot data') + '</strong> shown below. Trying DeFiLlama for a fresh update…', 'Updating…');
+      try {
+        const [chainsR, stablesR] = await Promise.allSettled([
+          fetchJsonRetry('https://api.llama.fi/v2/chains'),
+          fetchJsonRetry('https://stablecoins.llama.fi/stablecoinchains')
+        ]);
+        const allChains = chainsR.status === 'fulfilled' && Array.isArray(chainsR.value) ? chainsR.value : null;
+        const allStables = stablesR.status === 'fulfilled' && Array.isArray(stablesR.value) ? stablesR.value : null;
+        if (!allChains && !allStables) {
+          const reason = (chainsR.reason && chainsR.reason.message) || 'network blocked';
+          throw new Error(reason);
+        }
+
+        const rankMap = {};
+        if (allChains) {
+          [...allChains].sort((a, b) => (b.tvl || 0) - (a.tvl || 0))
+            .forEach((c, i) => { rankMap[c.name.toLowerCase()] = i + 1; });
+        }
+        const stableMap = {};
+        (allStables || []).forEach(s => {
+          stableMap[s.name.toLowerCase()] = (s.totalCirculatingUSD && s.totalCirculatingUSD.peggedUSD) || 0;
+        });
+        const prevByName = {};
+        chainsData.forEach(c => { prevByName[c.name] = c; });
+
+        const enriched = await Promise.all(WATCHLIST.map(async (name) => {
+          const prev = prevByName[name] || {};
+          const found = allChains ? allChains.find(c => c.name.toLowerCase() === name.toLowerCase()) : null;
+          const q = encodeURIComponent(name);
+          const [tR, sR, fR] = await Promise.allSettled([
+            fetchJson('https://api.llama.fi/v2/historicalChainTvl/' + q),
+            fetchJson('https://stablecoins.llama.fi/stablecoincharts/' + q),
+            fetchJson('https://api.llama.fi/overview/fees/' + q + '?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true')
+          ]);
+          const tvlHist = tR.status === 'fulfilled' && Array.isArray(tR.value) ? tR.value : null;
+          const stableHist = sR.status === 'fulfilled' && Array.isArray(sR.value) ? sR.value : null;
+          let fees30 = prev.fees30 ?? null;
+          if (fR.status === 'fulfilled' && fR.value) {
+            fees30 = fR.value.total30d ?? (fR.value.total24h ? fR.value.total24h * 30 : fees30);
+          }
+          const pick = (hist, days, getter, fallback) => {
+            const v = hist ? calcDelta(hist, days, getter) : null;
+            return v === null ? (fallback ?? null) : v;
+          };
+          const rec = {
+            name,
+            rank: rankMap[name.toLowerCase()] || prev.rank || 99,
+            tvl: found ? found.tvl : (prev.tvl || 0),
+            stables: stableMap[name.toLowerCase()] || prev.stables || 0,
+            fees30,
+            tvl30: pick(tvlHist, 30, d => d.tvl, prev.tvl30),
+            tvl90: pick(tvlHist, 90, d => d.tvl, prev.tvl90),
+            tvl180: pick(tvlHist, 180, d => d.tvl, prev.tvl180),
+            tvl365: pick(tvlHist, 365, d => d.tvl, prev.tvl365),
+            stables30: pick(stableHist, 30, d => d.totalCirculatingUSD && d.totalCirculatingUSD.peggedUSD, prev.stables30),
+            stables90: pick(stableHist, 90, d => d.totalCirculatingUSD && d.totalCirculatingUSD.peggedUSD, prev.stables90),
+            stables180: pick(stableHist, 180, d => d.totalCirculatingUSD && d.totalCirculatingUSD.peggedUSD, prev.stables180),
+            stables365: pick(stableHist, 365, d => d.totalCirculatingUSD && d.totalCirculatingUSD.peggedUSD, prev.stables365)
+          };
+          rec._liveParts = (tvlHist ? 1 : 0) + (stableHist ? 1 : 0);
+          sanitise(rec);
+          let score = 0;
+          if ((rec.stables90 ?? 0) > 0) score += 2;
+          if ((rec.stables30 ?? 0) > 0) score += 1;
+          if ((rec.tvl180 ?? rec.tvl90 ?? 0) > 0) score += 1;
+          if ((rec.fees30 ?? 0) > 500000) score += 1;
+          rec.score = score;
+          return rec;
+        }));
+
+        if (!enriched.some(c => c.tvl > 0 || c.stables > 0)) throw new Error('empty response');
+        // Always keep all 16 chains, even ones this update could not refresh.
+        chainsData = enriched;
+        const fullyLive = enriched.filter(c => c._liveParts === 2).length;
+        const partlyLive = enriched.filter(c => c._liveParts === 1).length;
+        render();
+        if (fullyLive === enriched.length && allChains && allStables) {
+          dataState = 'live';
+          setStatus('<strong>Live DeFiLlama data</strong> updated ' + fmtAsOf(new Date().toISOString()) + '. All ' + enriched.length + ' chains refreshed.', 'DeFiLlama Live API');
+        } else {
+          dataState = 'partial';
+          setStatus('<strong>Partial live update</strong> ' + fmtAsOf(new Date().toISOString()) + ': ' + fullyLive + ' of ' + enriched.length + ' chains fully refreshed' +
+            (partlyLive ? ', ' + partlyLive + ' partly refreshed' : '') +
+            '. The rest still show earlier values, from the snapshot of ' + fmtAsOf(SNAPSHOT_AS_OF) + ' unless a previous update reached them.', 'Partial live data');
+        }
+      } catch (err) {
+        // Keep whatever is already on screen (the baked snapshot on first load).
+        if (window.console) console.warn('DeFiLlama refresh did not complete:', err);
+        render();
+        const when = dataState === 'live' ? 'the last live update'
+          : dataState === 'partial' ? 'the last partial live update, with earlier values where that update did not reach'
+          : 'a DeFiLlama snapshot from ' + fmtAsOf(SNAPSHOT_AS_OF);
+        setStatus('<strong>Live update did not come through just now.</strong> You are seeing ' + when + '. Tap Refresh Data to retry.',
+          dataState === 'live' ? 'DeFiLlama Live API' : dataState === 'partial' ? 'Partial live data' : 'Snapshot data');
+      } finally {
+        fetching = false;
+        btn.disabled = false;
+        btn.textContent = 'Refresh Data';
+      }
+    }
+
+    function passesFunnel(c) {
+      const checkPositive = (sVal, tVal) => ((sVal ?? -1) > 0) || ((tVal ?? -1) > 0);
+      // Stage 1 is true 365d only. A chain too new for a full-year read
+      // does not pass on its 180d numbers; search still finds it.
+      const pass365 = checkPositive(c.stables365, c.tvl365);
+      const pass180 = checkPositive(c.stables180, c.tvl180);
+      const pass90 = checkPositive(c.stables90, c.tvl90);
+      const pass30 = checkPositive(c.stables30, c.tvl30);
+
+      if (funnelStage === 365) return pass365;
+      if (funnelStage === 180) return pass365 && pass180;
+      if (funnelStage === 90) return pass365 && pass180 && pass90;
+      if (funnelStage === 30) return pass365 && pass180 && pass90 && pass30;
+      return true;
+    }
+
+    function renderGauge(filteredList) {
+      const eligible = chainsData.filter(has365).length || 1;
+      const tooNew = chainsData.length - chainsData.filter(has365).length;
+      const passing = filteredList.length;
+      const pct = Math.round((passing / eligible) * 100);
+
+      document.getElementById('gaugePct').textContent = `${pct}%`;
+      document.getElementById('gaugeCaption').textContent = funnelStage === 365
+        ? 'Positive true-365d breadth'
+        : `Passing every stage to ${funnelStage}d`;
+      document.getElementById('passingCount').textContent = `${passing} of ${eligible} chains with full-year data passing`;
+      document.getElementById('gaugeNote').textContent = tooNew > 0
+        ? `${tooNew} of the ${chainsData.length} chains are too new for a 365d read, so they sit outside this gauge. Search below still finds every chain.`
+        : '';
+
+      const labels = {
+        365: 'Stage 1: Full Year',
+        180: 'Stage 2: 6 Months',
+        90: 'Stage 3: 3 Months',
+        30: 'Stage 4: 30 Days'
+      };
+      document.getElementById('activeStageLabel').textContent = labels[funnelStage];
+
+      const offset = 424 - (318 * (pct / 100));
+      document.getElementById('gaugeArc').style.strokeDashoffset = offset;
+    }
+
+    function renderInspector() {
+      const item = chainsData.find(c => c.name === selectedName) || chainsData[0];
+      if (!item) return;
+
+      document.getElementById('inspectName').textContent = `${item.name} (Global Rank #${item.rank})`;
+      document.getElementById('inspectMeta').textContent =
+        `Stablecoin Cap: ${fmtUSD(item.stables)} • TVL Held: ${fmtUSD(item.tvl)} • 30d App Fees: ${fmtUSD(item.fees30)}` +
+        (has365(item) ? '' : ' • Insufficient history: no full-year data yet');
+      const coin = COINS[item.name];
+      document.getElementById('inspectChart').innerHTML = coin
+        ? `<a class="chart-btn" href="${tvUrl(coin.tv)}" target="_blank" rel="noopener">${coin.sym}USDT live chart ↗</a>`
+        : `<span class="no-chart">${NO_COIN[item.name] || 'No verified coin chart'}</span>`;
+
+      const bars = [
+        {
+          crypto: '365d',
+          plain: 'Whole Year',
+          val: chartMode === 'stables' ? item.stables365 : item.tvl365
+        },
+        {
+          crypto: '180d',
+          plain: '6 Months',
+          val: chartMode === 'stables' ? item.stables180 : item.tvl180
+        },
+        {
+          crypto: '90d',
+          plain: '3 Months',
+          val: chartMode === 'stables' ? item.stables90 : item.tvl90
+        },
+        {
+          crypto: '30d',
+          plain: '1 Month',
+          val: chartMode === 'stables' ? item.stables30 : item.tvl30
+        }
+      ];
+
+      const maxAbs = Math.max(...bars.map(b => Math.min(Math.abs(b.val || 0), 400)), 30);
+      document.getElementById('barsRow').innerHTML = bars.map(b => {
+        const v = b.val ?? 0;
+        const h = b.val === null ? 10 : Math.min(Math.max((Math.min(Math.abs(v), 400) / maxAbs) * 100, 14), 100);
+        return `
+          <div class="bar-item">
+            <div class="bar-col ${v < 0 ? 'neg' : ''}" style="height: ${h}%">
+              <span class="bar-num">${fmtPct(b.val)}</span>
+            </div>
+            <div class="bar-caption">
+              <strong>${b.crypto}</strong>
+              <span>${b.val === null || b.val === undefined ? 'No data yet' : b.plain}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getBadge(score) {
+      if (score >= 4) return '<span class="signal-badge badge-strong">Strong Accumulation</span>';
+      if (score >= 2) return '<span class="signal-badge badge-steady">Steady Retention</span>';
+      return '<span class="signal-badge badge-cool">Cooling / Mixed</span>';
+    }
+
+    // Strict All-4 Green: stablecoin cash up in all four windows.
+    const passesStrict = (c) =>
+      (c.stables30 ?? -1) > 0 && (c.stables90 ?? -1) > 0 &&
+      (c.stables180 ?? -1) > 0 && (c.stables365 ?? -1) > 0;
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const funnelList = chainsData.filter(passesFunnel);
+      renderGauge(funnelList);
+
+      let list;
+      if (q) {
+        // Search covers all 16 chains, including ones the funnel or tier
+        // filter would hide. Matching the coin symbol works too (try "sol").
+        list = chainsData.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          (COINS[c.name] && COINS[c.name].sym.toLowerCase().includes(q)));
+        document.getElementById('tableNote').textContent =
+          `Searching all ${chainsData.length} chains, funnel and tier filters paused while you search. ${list.length} match${list.length === 1 ? '' : 'es'}. Clear the search to return to the funnel view.`;
+      } else {
+        list = funnelList;
+        if (tierFilter === 'niche') {
+          list = list.filter(c => c.rank >= 10 && c.rank <= 65);
+        } else if (tierFilter === 'strict') {
+          list = list.filter(passesStrict);
+        }
+        document.getElementById('tableNote').textContent =
+          `Showing ${list.length} of ${chainsData.length} chains at this funnel stage. Search looks across all ${chainsData.length}, including chains the funnel filtered out.`;
+      }
+
+      list.sort((a, b) => {
+        const va = a[sortKey] ?? -999999999;
+        const vb = b[sortKey] ?? -999999999;
+        if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      const tbody = document.getElementById('tableBody');
+      if (!list.length) {
+        const msg = q
+          ? `No chain matches that search among all ${chainsData.length} chains.`
+          : tierFilter === 'strict'
+            ? 'No chain currently passes all four strict checks (stablecoin cash up over 30d, 90d, 180d and 365d) at this funnel stage. That is the signal, not an error.'
+            : 'No networks match this exact filter combination. Try widening the timeframe funnel above, or search, which covers all ' + chainsData.length + ' chains.';
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 24px; color: var(--bone);">${msg}</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map(c => `
+          <tr class="${c.name === selectedName ? 'selected-row' : ''}" data-chain="${escHtml(c.name)}">
+            <td class="chain-cell" data-label="Network">
+              <strong>${escHtml(c.name)}</strong>
+              <span>Global Rank #${c.rank}${COINS[c.name] ? ' • ' + COINS[c.name].sym : ''}</span>
+              ${has365(c) ? '' : '<span class="history-tag">Insufficient history: no full-year data yet</span>'}
+            </td>
+            <td data-label="Stablecoin Cap">
+              <span class="val-main">${fmtUSD(c.stables)}</span>
+              <span class="val-sub ${pctCls(c.stables30)}">30d: ${fmtPct(c.stables30)}</span>
+            </td>
+            <td data-label="Stablecoins 90d">
+              <span class="val-main ${pctCls(c.stables90)}">${fmtPct(c.stables90)}</span>
+              <span class="val-sub muted">180d: ${fmtPct(c.stables180)}</span>
+            </td>
+            <td data-label="TVL Held">
+              <span class="val-main">${fmtUSD(c.tvl)}</span>
+              <span class="val-sub ${pctCls(c.tvl30)}">30d: ${fmtPct(c.tvl30)}</span>
+            </td>
+            <td data-label="TVL 180d / 365d">
+              <span class="val-main ${pctCls(c.tvl180)}">${fmtPct(c.tvl180)}</span>
+              <span class="val-sub ${pctCls(c.tvl365)}">365d: ${fmtPct(c.tvl365)}</span>
+            </td>
+            <td data-label="30d App Fees">
+              <span class="val-main">${c.fees30 ? fmtUSD(c.fees30) : '—'}</span>
+              <span class="val-sub muted">Monthly protocol fees</span>
+            </td>
+            <td data-label="Conviction">${getBadge(c.score)}</td>
+            <td data-label="Live Chart">${COINS[c.name]
+              ? `<a class="chart-btn" href="${tvUrl(COINS[c.name].tv)}" target="_blank" rel="noopener">${escHtml(COINS[c.name].sym)}USDT ↗</a>`
+              : `<span class="no-chart">${escHtml(NO_COIN[c.name] || 'No verified coin chart')}</span>`}</td>
+          </tr>
+        `).join('');
+      }
+
+      renderInspector();
+    }
+
+    // 30-day price changes, baked at build time and refreshed live when the
+    // page can reach Binance/OKX. No data, no indicator: links still work.
+    const VS_BTC_SNAPSHOT_AS_OF = "2026-12-26T14:50:13+00:00";
+    const VS_BTC_SNAPSHOT = {"BTC": -18.3, "ETH": -6.79, "SOL": -14.62, "HYPE": 13.27, "XLM": -9.3, "AVAX": -13.51, "OP": -6.79, "SUI": -14.52, "ARB": -5.75, "POL": -25.76, "OKB": 4.16};
+    let vsBtc = VS_BTC_SNAPSHOT
+      ? { asOf: VS_BTC_SNAPSHOT_AS_OF, live: false, changes: { ...VS_BTC_SNAPSHOT } }
+      : null;
+
+    function renderDominance() {
+      const grid = document.getElementById('domGrid');
+      const status = document.getElementById('domStatus');
+      const btcChange = vsBtc && typeof vsBtc.changes.BTC === 'number' ? vsBtc.changes.BTC : null;
+      if (vsBtc && btcChange !== null) {
+        status.innerHTML = (vsBtc.live ? '<strong>Live comparison.</strong> ' : '<strong>Snapshot comparison</strong> from ' + fmtAsOf(vsBtc.asOf) + '. ') +
+          'Bitcoin itself moved <strong>' + fmtPct(btcChange) + '</strong> over the last 30 days. Each badge below is that coin\'s performance relative to Bitcoin as a percentage: (1 + coin 30d) ÷ (1 + BTC 30d) − 1. That is a true percentage, not percentage points.';
+      } else {
+        status.textContent = 'The 30-day comparison against Bitcoin is unavailable right now, so no outperforming badges are shown. The live chart links still work.';
+      }
+      grid.innerHTML = Object.keys(COINS).map(name => {
+        const coin = COINS[name];
+        const change = vsBtc && typeof vsBtc.changes[coin.sym] === 'number' ? vsBtc.changes[coin.sym] : null;
+        let badge = '<span class="signal-badge badge-steady">No 30d data</span>';
+        if (change !== null && btcChange !== null && btcChange > -100) {
+          // Relative performance as a true percentage, not percentage
+          // points: (1 + coin30) / (1 + btc30) - 1. E.g. HYPE +13.3%
+          // vs BTC -18.3% is +38.6% relative, not 31.6 pts.
+          const rel = ((1 + change / 100) / (1 + btcChange / 100) - 1) * 100;
+          if (rel > 0.05) badge = `<span class="signal-badge badge-strong">Outperforming BTC by ${rel.toFixed(1)}%</span>`;
+          else if (rel < -0.05) badge = `<span class="signal-badge badge-cool">Lagging BTC by ${Math.abs(rel).toFixed(1)}%</span>`;
+          else badge = '<span class="signal-badge badge-steady">In line with BTC</span>';
+        }
+        return `<div class="dom-row">
+          <div class="dom-coin"><strong>${escHtml(name)}</strong><span>${escHtml(coin.sym)}${change !== null ? ' • 30d ' + fmtPct(change) : ''}</span></div>
+          ${badge}
+          <div class="dom-links">
+            <a class="chart-btn" href="${tvUrl(coin.tv)}" target="_blank" rel="noopener">${escHtml(coin.sym)}USDT ↗</a>
+            ${coin.btcPair
+              ? `<a class="chart-btn secondary" href="${tvUrl(coin.btcPair)}" target="_blank" rel="noopener">${escHtml(coin.sym)}BTC ↗</a>`
+              : coin.dexBtc
+                ? `<a class="chart-btn secondary" href="${escHtml(coin.dexBtc.url)}" target="_blank" rel="noopener" title="No ${escHtml(coin.sym)}BTC pair on Binance or OKX, so this opens the strongest decentralised pair on DexScreener">${escHtml(coin.dexBtc.label)} ↗</a>`
+                : `<span class="no-chart">No live ${escHtml(coin.sym)}BTC pair on Binance or OKX</span>`}
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('domNoCoin').textContent =
+        'No chart, on purpose: ' + Object.keys(NO_COIN).map(n => n + ' (' + NO_COIN[n].replace(', so no chart', '') + ')').join('; ') + '.';
+    }
+
+    async function fetchVsBtc() {
+      const binanceSyms = ['BTC', 'ETH', 'SOL', 'HYPE', 'XLM', 'AVAX', 'OP', 'SUI', 'ARB', 'POL'];
+      try {
+        const results = await Promise.allSettled(binanceSyms.map(sym =>
+          fetchJson('https://data-api.binance.vision/api/v3/klines?symbol=' + sym + 'USDT&interval=1d&limit=31', 9000)
+            .then(k => {
+              if (!Array.isArray(k) || k.length < 2) throw new Error('no candles');
+              return [sym, (Number(k[k.length - 1][4]) / Number(k[0][1]) - 1) * 100];
+            })));
+        const changes = {};
+        results.forEach(r => { if (r.status === 'fulfilled') changes[r.value[0]] = r.value[1]; });
+        try {
+          const okx = await fetchJson('https://www.okx.com/api/v5/market/candles?instId=OKB-USDT&bar=1D&limit=31', 9000);
+          const rows = (okx && okx.data || []).slice().reverse();
+          if (rows.length >= 2) changes.OKB = (Number(rows[rows.length - 1][4]) / Number(rows[0][1]) - 1) * 100;
+        } catch (e) { /* OKB badge falls back to snapshot or no-data */ }
+        if (typeof changes.BTC !== 'number' || Object.keys(changes).length < 3) throw new Error('insufficient live prices');
+        // Keep snapshot values only for coins this update could not reach,
+        // and say so by staying in snapshot wording if any are missing.
+        const merged = { ...(vsBtc ? vsBtc.changes : {}), ...changes };
+        const complete = ['BTC'].concat(Object.values(COINS).map(c => c.sym)).every(sym => typeof changes[sym] === 'number');
+        vsBtc = { asOf: new Date().toISOString(), live: complete, changes: merged };
+        if (!complete) {
+          renderDominance();
+          document.getElementById('domStatus').innerHTML =
+            '<strong>Partly live comparison</strong> updated ' + fmtAsOf(vsBtc.asOf) + ': some coins could not be refreshed and still show the snapshot from ' + fmtAsOf(VS_BTC_SNAPSHOT_AS_OF) + '. Bitcoin moved <strong>' + fmtPct(merged.BTC) + '</strong> over the last 30 days. Badges show performance relative to Bitcoin as a percentage, not percentage points.';
+          return;
+        }
+        renderDominance();
+      } catch (err) {
+        if (window.console) console.warn('BTC comparison refresh did not complete:', err);
+        renderDominance();
+        if (vsBtc) {
+          document.getElementById('domStatus').innerHTML =
+            '<strong>Snapshot comparison</strong> from ' + fmtAsOf(vsBtc.asOf) + '. A live refresh did not come through just now. Bitcoin moved <strong>' + fmtPct(vsBtc.changes.BTC) + '</strong> over the 30 days to that snapshot. Badges show performance relative to Bitcoin as a percentage, not percentage points.';
+        }
+      }
+    }
+
+    // Keep the DEX fallback's liquidity/volume honest: refresh from
+    // DexScreener when reachable, otherwise the dated check figures stay.
+    async function fetchDexHype() {
+      try {
+        const d = await fetchJson('https://api.dexscreener.com/latest/dex/pairs/hyperevm/0x0d6ecb912b6ee160e95bc198b618acc1bcb92525', 9000);
+        const p = d && Array.isArray(d.pairs) ? d.pairs[0] : null;
+        if (p && p.liquidity && typeof p.liquidity.usd === 'number' && p.volume && typeof p.volume.h24 === 'number') {
+          document.getElementById('dexHypeStats').textContent =
+            'Right now on DexScreener it holds ' + fmtUSD(p.liquidity.usd) + ' of liquidity with ' + fmtUSD(p.volume.h24) + ' of 24h volume, the deepest HYPE-versus-Bitcoin pool found.';
+        }
+      } catch (e) { /* dated snapshot wording already on screen */ }
+    }
+
+    // Row selection via delegation: no inline handlers, and chart links
+    // inside a row keep their own behaviour.
+    document.getElementById('tableBody').addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
+      const row = event.target.closest('tr[data-chain]');
+      if (!row) return;
+      selectedName = row.dataset.chain;
+      render();
+    });
+
+    document.querySelectorAll('.funnel-btn').forEach(btn => {
+      btn.onclick = () => {
+        funnelStage = Number(btn.dataset.stage);
+        document.querySelectorAll('.funnel-btn').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      };
+    });
+
+    document.querySelectorAll('.pill-filter').forEach(btn => {
+      btn.onclick = () => {
+        tierFilter = btn.dataset.tier;
+        document.querySelectorAll('.pill-filter').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      };
+    });
+
+    document.getElementById('modeStables').onclick = () => {
+      chartMode = 'stables';
+      document.getElementById('modeStables').classList.add('active');
+      document.getElementById('modeTvl').classList.remove('active');
+      renderInspector();
+    };
+
+    document.getElementById('modeTvl').onclick = () => {
+      chartMode = 'tvl';
+      document.getElementById('modeTvl').classList.add('active');
+      document.getElementById('modeStables').classList.remove('active');
+      renderInspector();
+    };
+
+    document.getElementById('searchInput').oninput = render;
+    document.getElementById('refreshBtn').onclick = () => { fetchAllData(); fetchVsBtc(); fetchDexHype(); };
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.onclick = () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortAsc = !sortAsc;
+        else { sortKey = key; sortAsc = false; }
+        render();
+      };
+    });
+
+    render();
+    renderDominance();
+    setStatus('<strong>Snapshot data</strong> from DeFiLlama, ' + fmtAsOf(SNAPSHOT_AS_OF) + '. Checking for a live update…', 'Snapshot loaded');
+    fetchAllData();
+    fetchVsBtc();
+    fetchDexHype();
+    // While the page stays open, re-check every 6 hours.
+    setInterval(() => { fetchAllData(); fetchVsBtc(); fetchDexHype(); }, 6 * 60 * 60 * 1000);
+  </script>
+</body>
+</html>
