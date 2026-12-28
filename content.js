@@ -170,7 +170,9 @@ window.CONTENT = {
         t: "8. Ochré Agent Ops: Verified Catalog MCP & Tier 2 Order Triage",
         problem: "AI shopping agents can invent prices, paper weights and stock status, while post-purchase print faults can trigger costly replacement dispatches before anyone checks payment or supplier state.",
         built: "Built a FastMCP server exposing four verified Ochré SKUs through UCP catalog tools, plus a LangGraph + FastAPI workflow that separates address and payment faults from supplier defects. Low-value reprints auto-approve; any replacement over £40 pauses at a human-approval interrupt before dispatch. Covered by 18 offline pytest evaluations.",
-        stack: "Python · FastMCP (MCP) · LangGraph · FastAPI · Pydantic v2 · pytest"
+        stack: "Python · FastMCP (MCP) · LangGraph · FastAPI · Pydantic v2 · pytest",
+        link: "https://github.com/Lifford07/ochre_agent_ops",
+        cta: "View Ochré Agent Ops on GitHub →"
       }
     ]}
   ],
@@ -203,7 +205,7 @@ window.CONTENT = {
   building: [
     { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and audit-ready trails.", link: "https://liffordsystems.com" },
     { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" },
-    { t: "Ochré Agent Ops", d: "Verified UCP catalog tools over MCP and a LangGraph order-triage flow that pauses replacement prints over £40 for human approval before any supplier dispatch." },
+    { t: "Ochré Agent Ops", d: "Verified UCP catalog tools over MCP and a LangGraph order-triage flow that pauses replacement prints over £40 for human approval before any supplier dispatch.", link: "https://github.com/Lifford07/ochre_agent_ops" },
     { t: "The Visual Vault", d: "Turning six years of saved inspiration into one searchable archive. 2,925 posts, filed by theme, every one pictured and briefed. Coming to Selected Work soon." }
   ],
 
