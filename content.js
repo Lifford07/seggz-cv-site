@@ -107,7 +107,7 @@ window.CONTENT = {
     { t: "Application engineering, front to back", d: "From networks, security/compliance audits, and databases through APIs and smart contracts to the front and back end of applications, plus the systems, protocols and SLAs that keep them running." }
   ],
   skills: [
-    { h: "Agentic workflows & DevSecOps", items: ["Node.js", "Redis (Lua)", "Python", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "Audit logging & compliance controls", "JavaScript", "Power BI", "PowerShell"] },
+    { h: "Agentic workflows & DevSecOps", items: ["Node.js", "Redis (Lua)", "Python", "FastAPI", "LangGraph", "MCP (FastMCP)", "SQL / MySQL", "Solidity", "Rust", "Stripe API", "Webhooks & Postman", "SHA-256 Hash Chaining", "Audit logging & compliance controls", "JavaScript", "Power BI", "PowerShell"] },
     { h: "Systems & Networks", items: ["Back-end networking", "Databases", "Front-end & back-end applications", "Protocols", "SLAs", "Systems administration"] },
     { h: "Automation & support tooling", items: ["Make.com & n8n automation", "Ticket handling", "Knowledge bases", "Jira", "Confluence", "Zendesk", "Salesforce", "Zabbix", "Firebase / Firestore", "AWS", "PuTTY / SSH", "Navicat"] },
     { h: "Platforms & Security", items: ["Security & compliance gap analysis", "Windows / Windows Server", "IIS Service Recovery", "macOS", "Linux", "Azure AD", "Azure Security Centre", "Intune", "SCCM / Microsoft Endpoint", "Apple DEP / MDM", "VPNs", "DHCP", "Microsoft 365"] }
@@ -165,6 +165,12 @@ window.CONTENT = {
         stack: "JavaScript · DeFiLlama API · TradingView · DexScreener",
         link: "https://segunj.dev/ochre-defillama-dashboard/",
         cta: "Open Live Dashboard →"
+      },
+      {
+        t: "8. Ochré Agent Ops: Verified Catalog MCP & Tier 2 Order Triage",
+        problem: "AI shopping agents can invent prices, paper weights and stock status, while post-purchase print faults can trigger costly replacement dispatches before anyone checks payment or supplier state.",
+        built: "Built a FastMCP server exposing four verified Ochré SKUs through UCP catalog tools, plus a LangGraph + FastAPI workflow that separates address and payment faults from supplier defects. Low-value reprints auto-approve; any replacement over £40 pauses at a human-approval interrupt before dispatch. Covered by 18 offline pytest evaluations.",
+        stack: "Python · FastMCP (MCP) · LangGraph · FastAPI · Pydantic v2 · pytest"
       }
     ]}
   ],
@@ -197,6 +203,7 @@ window.CONTENT = {
   building: [
     { t: "Lifford Systems (lifford-audit)", d: "Open-source Node.js and Redis Lua governance layer for AI agent spend limits, mandate replay protection, and audit-ready trails.", link: "https://liffordsystems.com" },
     { t: "Ochré storefront", d: "Full-stack commerce infrastructure with Stripe checkout, Shopify catalogue feeds, and ACP/UCP/Base agent discovery.", link: "https://www.ochrestore.co.uk" },
+    { t: "Ochré Agent Ops", d: "Verified UCP catalog tools over MCP and a LangGraph order-triage flow that pauses replacement prints over £40 for human approval before any supplier dispatch." },
     { t: "The Visual Vault", d: "Turning six years of saved inspiration into one searchable archive. 2,925 posts, filed by theme, every one pictured and briefed. Coming to Selected Work soon." }
   ],
 
